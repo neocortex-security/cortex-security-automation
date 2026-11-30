@@ -79,6 +79,18 @@ each tagged with a category and subcategory — so each template row becomes one
 `<Requirement_ID> - <Section>`). The naming matches the Prisma side so a rule mapped on
 both platforms carries the same control text.
 
+**IaC rules.** Rows with `Scanner = IAC` are custom IaC rules. `--update` creates them
+(`CREATE_CUSTOM`) or replaces their definition (`UPDATE_CUSTOM`; the tenant accepts a
+definition change only as the full rule, so the tool sends the whole rule). The
+category and sub-category are checked against the tenant's IaC category table before
+the call. `cspmRuleId` links the IaC rule to its posture rule; a custom IaC rule can be
+linked only to a custom posture rule, so the posture rule is created first and its id
+written into the row.
+
+`--collect` reports the rules by mode (default or custom) and scanner, and how many are
+already in the standard. Standard names with characters a workbook sheet cannot carry
+(`[ ]` and others) are cleaned for the sheet name.
+
 ### `appsec` — IaC rule pairing
 
 | Flag | Does |
@@ -126,11 +138,19 @@ by the rql2xql translator) or when it came from `correlation --collect`. `cortex
 | `--ip-field`, `--identity-field` | Field names for datasets without built-in defaults |
 | `--scheduled-only` | For tenants without Real-time correlation |
 | `--disabled` | Create rules disabled, to enable after review |
+| `--no-tags` | Do not turn the `Labels` column into alert tags |
 | `--retry-failed`, `--dry-run` | Re-run failed rows; write the payloads to JSON and change nothing |
 
 Optional per-row columns: severity, enabled, MITRE tactics, execution mode, search
 window, schedule, suppression fields and duration, alert domain and category, and
-`Allowlist` (`none`, `ips`, `identities`, `both`, `auto`).
+`Allowlist` (`none`, `ips`, `identities`, `both`, `auto`), and `Labels`.
+
+**Alert tags.** A row's `Labels` (comma-separated) become the issue's *Alert tags*, so
+the issues table can be filtered by them (`Alert tags Contains`). Several tags are one
+comma-separated value, and `Contains` matches substrings, so choose tag names that are
+not part of one another (`prod` also matches `non-prod`). `--collect` puts the tags back
+into `Labels`. A rule of informational severity counts hits but raises no issue, so its
+tags are never seen; the tool says so in `Reason`.
 
 **Real-time or Scheduled.** A rule is Real-time when its query allows it. A rule that
 reads the allowlist cannot be Real-time, so it is deployed Scheduled, hourly, with a

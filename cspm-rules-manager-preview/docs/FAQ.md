@@ -67,6 +67,15 @@ issue exclusion rule silences a whole rule permanently. The allowlist keeps corr
 rules from alerting on known-good sources. Three different Cortex mechanisms; the tool
 keeps the three names apart on purpose.
 
+**Can it tag the issues correlation rules raise?**
+Yes. The row's `Labels` become the issue's alert tags, which the issues table can
+filter on. Turn it off with `--no-tags`.
+
+**Does it create IaC rules too?**
+Yes, from the same workbook (`Scanner = IAC`): create, replace the definition, and link
+each one to its custom posture rule through `cspmRuleId`. It is how the 333 tested IaC
+rules of the [cspm-rules](../../cspm-rules-preview/) library were deployed.
+
 **What permissions does it need?**
 Prisma: read for `--collect`, policy write for `--update` / `--create-standard`,
 alerts read for `exceptions --collect`. Cortex: a standard or advanced API key with

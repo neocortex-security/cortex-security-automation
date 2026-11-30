@@ -2,6 +2,15 @@
 
 Headline items only. Full release notes ship with the binaries.
 
+## 1.2.2 — 2026-11
+- Correlation rules: the `Labels` column becomes the issue's alert tags (`--no-tags` to
+  switch off); `--collect` reads them back into `Labels`
+- Custom IaC rules: a definition change is sent as the full rule; category and
+  sub-category checked against the tenant's IaC table; `cspmRuleId` carried on update,
+  so IaC rules are linked to their posture rules from the workbook
+- `cortex --collect` reports rules by mode and scanner, and how many are already in the
+  standard; standard names with bracket characters no longer break the workbook
+
 ## 1.2.1 — 2026-11
 - The allowlist seed is now a CSV file beside the binary, not part of the tool: no
   addresses or identities are built in, and the file is validated in full before the

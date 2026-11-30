@@ -24,10 +24,10 @@ through a workbook a human has reviewed.
 | Subcommand | Side | Does |
 |---|---|---|
 | `prisma` | Prisma Cloud | Export every policy of a custom standard with its RQL, mode, labels, saved search and standard mapping; create / update custom policies and saved searches; map to standards; create a custom standard from a template workbook |
-| `cortex` | Cortex Cloud | Export CSPM and AppSec rules of a custom standard with their compliance mapping; create / patch / map / label rules — **every XQL validated through a dedicated test rule first**; create a custom standard and its controls from the same template |
+| `cortex` | Cortex Cloud | Export CSPM and AppSec rules of a custom standard with their compliance mapping; create / patch / map / label rules — **every XQL validated through a dedicated test rule first**; create a custom standard and its controls from the same template; create, update and link custom IaC rules (Terraform) to their posture rules |
 | `appsec` | Cortex Cloud | Pair translated CSPM rules with existing AppSec IaC rules (by name, then asset type + keywords) or generate Checkov-style YAML from the XQL; validate; resolve rule-id placeholders after deployment |
 | `exceptions` | both | Carry Prisma alert exceptions (dismissed / snoozed) to Cortex issue exceptions: collect, resolve policy → rule, review, create idempotently — with the tenant's creation quota measured and planned around. Optionally creates whole-rule issue exclusion rules instead |
-| `correlation` | Cortex | Correlation rules from the same rules workbook: the translated IAM, audit-event and network policies, or an export of the tenant's rules. Creates and updates them, chooses Real-time or Scheduled, and writes the filters that read the allowlist |
+| `correlation` | Cortex | Correlation rules from the same rules workbook: the translated IAM, audit-event and network policies, or an export of the tenant's rules. Creates and updates them, chooses Real-time or Scheduled, writes the filters that read the allowlist, and turns the row's labels into the issue's alert tags |
 | `allowlist` | Cortex | Known-good IPs and identities that correlation rules ignore, kept in two lookup datasets and managed from a workbook with `ADD` / `REMOVE`, expiry dates and an optional seed file of vendor scanner addresses |
 
 A companion **rule test pipeline** (Terraform fixtures for AWS / Azure / GCP + runner)
@@ -54,6 +54,7 @@ Measured in November 2026 on lab tenants (Cortex Cloud 2.2 and 2.3).
 | Collect a custom standard's Cortex rules with mapping, one tenant | 4,653 rules (2,633 CSPM, plus IaC, secrets and CI/CD) | about 2 min |
 | Create a custom compliance standard and its controls from the template | 65 controls in 31 new categories | 2-4 min |
 | Correlation rules created from the rules workbook, with all three allowlist stages | 36 of 36 rows deployed, 0 failed | one run |
+| Custom IaC rules created from a rules workbook and linked to their custom posture rules | 333 created, 281 linked | batched runs; the link call retried where the tenant answered 500 |
 | Allowlist seeded from the shipped seed file of vendor scanner and platform addresses | 366 addresses, six role-name patterns | one run |
 | Alert exceptions → issue exceptions, lab migration | 39 dismissed alerts in 20 rule-account groups | 2 runs a day apart (the tenant allows 10 creations per rolling 24 h); ~10 s per exception, 10 in 3.7 min |
 
@@ -106,7 +107,7 @@ deployment or migration. See [ACCESS.md](../ACCESS.md).
 |---|---|
 | [rql2xql-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/rql2xql-preview) | Prisma Cloud RQL → Cortex Cloud XQL translator with live validation |
 | [cspm-rules-manager-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cspm-rules-manager-preview) | One CLI for Prisma policies, Cortex posture and correlation rules, allowlists, exceptions and AppSec rules |
-| [cspm-rules-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cspm-rules-preview) | Consolidated, validated CSPM rule library for Cortex Cloud |
+| [cspm-rules-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cspm-rules-preview) | Consolidated, validated and parameterised CSPM rule library for Cortex Cloud, with tested IaC rules linked to it |
 | [cortex-cloud-terraform-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortex-cloud-terraform-preview) | Provisions the managed security service framework for a Cortex Cloud tenant, as code |
 | [prisma-asset-reporter-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/prisma-asset-reporter-preview) | Per-asset compliance findings and vulnerabilities from Prisma Cloud, cross-cloud, by asset type or custom RQL |
 | [cortexcloud-sentinel-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortexcloud-sentinel-preview) | Cortex Cloud in your SIEM: Microsoft Sentinel solution and its AWS OpenSearch + Grafana counterpart |
