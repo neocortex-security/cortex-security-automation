@@ -1,6 +1,6 @@
 # Cortex Cloud migration and integration tooling — previews
 
-Six tools built over several Prisma Cloud → Cortex Cloud migrations and Cortex Cloud
+Eight tools built over several Prisma Cloud → Cortex Cloud migrations and Cortex Cloud
 deployments, each with a public preview here and the source, binaries and delivery
 documentation in a private repository.
 
@@ -19,11 +19,13 @@ documentation in a private repository.
 | Tool | One line | Stage |
 |---|---|---|
 | [**rql2xql**](rql2xql-preview/) | Translates Prisma Cloud RQL policies to Cortex Cloud XQL and **validates every translation against live tenants** — populations, not counts — with every disagreement classified | 2.32.x, production on <<N>> client corpora |
-| [**cspm-rules-manager**](cspm-rules-manager-preview/) | One binary to export, create, update and map Prisma policies, Cortex posture rules, correlation rules, custom compliance standards and AppSec IaC rules from reviewed workbooks; manages the allowlist that correlation rules read; carries alert exceptions over to issue exceptions; creates and links custom IaC rules | 1.2.2 |
-| [**cspm-rules**](cspm-rules-preview/) | A consolidated, validated library of Cortex Cloud posture rules — the long tail of custom controls that default rule sets do not cover. Parameterised, so one library deploys with each organisation's own values, with 333 tested IaC rules for the same controls at build time, linked to their posture rules | 1,166 rules |
+| [**cspm-rules-manager**](cspm-rules-manager-preview/) | One binary to export, create, update and map Prisma policies, Cortex posture rules, correlation rules, custom compliance standards and AppSec IaC rules from reviewed workbooks; manages the allowlist that correlation rules read; carries alert exceptions over to issue exceptions; creates and links custom IaC rules | 1.2.3 |
+| [**cspm-rules**](cspm-rules-preview/) | A consolidated, validated library of Cortex Cloud posture rules — the long tail of custom controls that default rule sets do not cover. Parameterised, so one library deploys with each organisation's own values, with 354 tested IaC rules for the same controls at build time, linked to their posture rules | 1,214 rules |
 | [**cortex-cloud-terraform**](cortex-cloud-terraform-preview/) | Provisions the managed security service framework for a Cortex Cloud tenant, as code: onboarding, asset groups, standards, rules, exceptions, integrations — idempotent, with drift detection | v3.3 |
 | [**prisma_asset_reporter**](prisma-asset-reporter-preview/) | Per-asset compliance findings and vulnerabilities from Prisma Cloud across 13 asset types and every cloud, at scale, exported anywhere Polars can write | v1.3 |
 | [**cortexcloud-sentinel**](cortexcloud-sentinel-preview/) | Cortex Cloud in your SIEM: a Microsoft Sentinel solution (20 tables, 30 workbooks, bidirectional case playbooks) and its AWS OpenSearch + Grafana counterpart | Sentinel v7.0 · AWS v1.0 |
+| [**cortex-dashboards**](cortex-dashboards-preview/) | Fifteen operational dashboards for onboarding health, protection coverage, log ingestion cost, logging hygiene, tagging compliance and Prisma-to-Cortex migration tracking — generated, validated widget by widget through the XQL API, and imported by API | 15 dashboards · 207 widgets |
+| [**cortex-aof-defense**](cortex-aof-defense-preview/) | The AOF Defense Layer: detection, a risk register and a chain assessment against AI-agent cloud attacks (autonomous offensive frameworks) — posture and correlation rules mapped to a six-step credential-led attack chain per cloud, each to be proven on fixture resources | in progress · AWS, Azure, GCP · 32 posture + 20 correlation rules |
 
 ## How they fit together
 
@@ -49,6 +51,8 @@ flowchart LR
         CT[Onboarding · groups · integrations]
     end
     S[cortexcloud-sentinel<br/>Sentinel · OpenSearch + Grafana]
+    D[cortex-dashboards<br/>onboarding · coverage · log cost]
+    A[cortex-aof-defense<br/>AOF Defense Layer · risk register]
 
     PP -->|prisma --collect| M --> R
     R -->|validated XQL| M -->|cortex --update| CR
@@ -60,6 +64,10 @@ flowchart LR
     T -.rules from library.-> L
     PF --> P -.Prisma-side counts.-> R
     Cortex --> S
+    Cortex --> D
+    P -.Prisma accounts report.-> D
+    A -->|correlation --update| M
+    A -.composite rules.-> L
 ```
 
 A migration runs left to right: `prisma_asset_reporter` and `cspm-rules-manager`
@@ -67,7 +75,9 @@ capture the Prisma side; `rql2xql` translates and validates; `cspm-rules-manager
 deploys rules, standards and exceptions; `cspm-rules` adds the controls the estate
 never wrote but needs; `cortex-cloud-terraform` keeps the tenant configuration under
 version control from day one; `cortexcloud-sentinel` puts the result in front of the
-SOC, GRC and asset owners in the SIEM they already read.
+SOC, GRC and asset owners in the SIEM they already read; `cortex-dashboards` shows the
+deployment team what is onboarded, covered and paid for; `cortex-aof-defense` adds detection
+for the attack chains that AI agents now run against cloud credentials.
 
 Each tool also stands alone — a Sentinel integration does not need a migration, and
 the rule library deploys to a tenant that was never on Prisma.
@@ -93,6 +103,8 @@ cspm-rules-preview/
 cortex-cloud-terraform-preview/
 prisma-asset-reporter-preview/
 cortexcloud-sentinel-preview/
+cortex-dashboards-preview/
+cortex-aof-defense-preview/
 ```
 
 Each preview folder is self-contained and can be read on its own.

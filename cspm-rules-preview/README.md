@@ -11,7 +11,7 @@ each one **validated against a live tenant** and carrying its provenance: where 
 control came from, which clouds and asset types it covers, and the measurement that
 showed it returns the right population.
 
-It also carries **333 IaC rules** written from its posture rules and from Cortex
+It also carries **354 IaC rules** written from its posture rules and from Cortex
 defaults, so the same controls are checked in Terraform before deployment.
 
 It is the consolidated output of several Prisma Cloud → Cortex Cloud migrations: the
@@ -31,55 +31,59 @@ library is that tail, generalised.
 
 ## Catalogue
 
-Counts as of 26 November 2026: the rules in the library that deploy on a Cortex Cloud 2.3 tenant
+Counts as of 5 December 2026: the rules in the library that deploy on a Cortex Cloud 2.3 tenant
 (rules a Cortex default already covers are not counted).
 
 | Cloud | Posture rules | Correlation rules | Asset types covered | Last validated |
 |---|---|---|---|---|
-| AWS | 578 | 0 | 354 | 2026-11 |
-| Azure | 347 | 0 | 243 | 2026-11 |
-| GCP | 223 | 0 | 99 | 2026-11 |
+| AWS | 601 | 0 | 355 | 2026-12 |
+| Azure | 365 | 0 | 244 | 2026-12 |
+| GCP | 230 | 0 | 99 | 2026-12 |
 | OCI | 17 | 0 | 17 | 2026-10 |
 | Alibaba | 1 | 0 | 1 | 2026-10 |
 | Kubernetes | — | — | — | — |
-| **Total** | **1,166** | **0** | **710** | |
+| **Total** | **1,214** | **0** | **712** | |
 
-Of the 1,166, 89 deploy cleanly but could not be checked against a population, because the
-validation tenants hold no assets of that type (AWS 29, Azure 25, GCP 20, OCI 14, Alibaba 1).
+Of the 1,214, 88 deploy cleanly but could not be checked against a population, because the
+validation tenants hold no assets of that type (AWS 28, Azure 25, GCP 20, OCI 14, Alibaba 1).
 Kubernetes-API checks and correlation rules are not part of this release.
 
-Compared with the posture rules Cortex Cloud ships by default (994 on a 2.3 tenant,
-exported through the rule API in November 2026):
+Compared with the posture rules Cortex Cloud ships by default (994 on 2.3 tenants,
+exported through the rule API in November and again on 4 December 2026):
 
 | Cloud | Library rules | Cortex default rules | Asset types, library | Asset types, defaults | Library asset types with no default rule |
 |---|---|---|---|---|---|
-| AWS | 578 | 382 | 354 | 112 | 258 |
-| Azure | 347 | 285 | 243 | 64 | 189 |
-| GCP | 223 | 213 | 99 | 45 | 69 |
+| AWS | 601 | 382 | 355 | 112 | 259 |
+| Azure | 365 | 285 | 244 | 64 | 190 |
+| GCP | 230 | 213 | 99 | 45 | 69 |
 | OCI | 17 | 66 | 17 | 23 | 10 |
 | Alibaba | 1 | 48 | 1 | 11 | 0 |
-| **Total** | **1,166** | **994** | **710** | **255** | **521** |
+| **Total** | **1,214** | **994** | **712** | **255** | **523** |
 
 An asset type counts once in the total, so the per-cloud figures in the last column do not add up to it.
 
-Severity, library vs defaults: High 176 vs 106, Medium 495 vs 405, Low 495 vs 177,
+Severity, library vs defaults: High 181 vs 106, Medium 520 vs 405, Low 513 vs 177,
 Informational 0 vs 306.
+
+Where the defaults stop: read check by check against the same 994 defaults in December 2026,
+the 5,205 customer policies behind the library still hold 947 distinct controls that no default
+makes, or makes only in part (155 of them High), and 27 asset types that customers write checks
+for have no posture default at all.
 
 By control family — [docs/CATALOGUE.md](docs/CATALOGUE.md) shows ten sample rules per cloud
 (name, severity, asset type, family, framework reference, how it was validated).
 
 | Family | Rules |
 |---|---|
-| Logging & monitoring | 112 |
+| Logging & monitoring | 133 |
 | Encryption & key management | 168 |
-| Network exposure | 197 |
-| Identity & access | 159 |
-| Tagging, naming, governance | 146 |
-| Backup & resilience | 48 |
-| Data services (DB, storage, queues) | 87 |
-| Compute & containers | 68 |
+| Network exposure | 227 |
+| Identity & access | 190 |
+| Tagging, naming, governance | 148 |
+| Backup & resilience | 65 |
+| Data services (DB, storage, queues) | 117 |
+| Compute & containers | 85 |
 | AI services | 81 |
-| IaC-derived (added 26 November, not yet assigned to a family) | 100 |
 
 ## One library, your values — parameterised rules
 
@@ -90,10 +94,11 @@ tenant once the organisation's own values are filled in.
 
 | | |
 |---|---|
-| Parameters in the registry | 29 in use, each with a type (scalar or list), description, format and example |
-| Library rows that carry parameters | 48 deployable rows |
+| Parameters in the registry | 43 in use, each with a type (scalar or list), description, format and example |
+| Library rows that carry parameters | 73 |
 | Family rows | 14 of the 48: one row stands for the same control on every asset type it applies to (mandatory tag, approved region, naming) |
-| What a fill produces | from the 48 rows with example values: 670 concrete rules, 633 of them expanded from the 14 family rows |
+| What a fill produces | with example values (26 November): 670 concrete rules, 633 of them expanded from the 14 family rows |
+| Checked with a real tenant's values | 514 rules filled; 429 are the same text as that organisation's delivered rules; of the 55 new texts, 51 agree with Prisma or the delivered count |
 
 How it works:
 
@@ -113,13 +118,18 @@ November 2026, is why the library is the generic set:
 | Parameterised rules in the corpus | Rules | Where they are |
 |---|---|---|
 | Already in the library as generic rows | about 1,250 | most are the tag, region and naming families |
-| The parameter is a value every organisation has (org trail, org id, identity domains, approved IP ranges, log-archive account or bucket) | 178 | becoming new generic family rows |
-| The parameter is only a scope or an exclusion | 143 | kept out of the rule text; applied as deployment scope |
+| The parameter is a value every organisation has (org trail, org id, identity domains, approved IP ranges, log-archive account or bucket) | 178 | 35 new generic rows written and counted (32 deployable); most of the rest fold into the existing tag, region and workspace rows |
+| The parameter is only a scope or an exclusion | 143 | kept out of the rule text; applied through asset groups and labels (below) |
 | One estate's own design (custom role lists, specific paths) | 44 | not generalised; available per client |
 | Correlation rules | 27 | outside the posture library |
 
 Scope and exclusions are deliberately not parameters in the XQL: which accounts a rule
-applies to belongs to the deployment, not to the rule.
+applies to belongs to the deployment, not to the rule. In Cortex the scope is set by the
+issue policy, which selects rules by standard or label and targets asset groups. So a
+client's scope becomes a dynamic asset group (provisioned by
+[cortex-cloud-terraform](../cortex-cloud-terraform-preview/)) and a label on the rules it
+applies to (set by [cspm-rules-manager](../cspm-rules-manager-preview/)); the rule stays
+generic.
 
 ## Build time and run time — IaC and CSPM
 
@@ -154,7 +164,7 @@ library and the source corpus:
 | IaC-only by nature (lifecycle settings, hard-coded secrets, retired resource kinds) | 23 |
 | **Total** | **664** |
 
-The 100 new rules are in the catalogue above (AWS 49, Azure 44, GCP 7). Every one went
+The 100 new rules are in the catalogue above, under their control families (AWS 49, Azure 44, GCP 7). Every one went
 through the same route as the rest of the library: written from the control's intent,
 translated, validated through the rule API, and counted on a tenant. The mapping
 workbook — each IaC rule, its outcome and the posture rule it maps to — is delivered
@@ -178,30 +188,29 @@ Each IaC rule is generated from the posture rule's query, then:
   carrying the source rule's id as a label and in its description;
 - **linked** to its custom posture rule, so the two report as one control.
 
-Status on the lab tenant, 29 November 2026:
+Status on the lab tenant, 4 December 2026:
 
 | IaC rules written from posture rules | Rules |
 |---|---|
-| On the tenant | **333** (AWS 170, Azure 81, GCP 78, Alibaba 3, OCI 1) |
-| — linked to their custom posture rule | 281 |
+| On the tenant | **354** (AWS 179, Azure 88, GCP 83, Alibaba 3, OCI 1) |
+| — linked to their custom posture rule | 303 |
 | — written from a Cortex default posture rule (a custom IaC rule links only to a custom posture rule) | 44 |
 | — no posture rule possible: the attribute is not collected at run time | 7 |
-| — link pending | 1 |
 | Created, then removed: the definition still held placeholder values | 6 |
-| Held for review | 24 |
+| Held for review | 7 |
 | Not created (decided against; the reason is recorded per rule) | 10 |
-| **Written** | **373** |
+| **Written** | **377** |
 
-Severity of the 333: High 50, Medium 131, Low 147, Informational 5.
+Severity of the 354: High 50, Medium 137, Low 162, Informational 5.
 
-Posture rules in scope with no IaC rule written yet, and why (540):
+Posture rules in scope with no IaC rule written yet, and why (536):
 
 | Reason | Rules |
 |---|---|
 | Terraform cannot express it: runtime state, attribute not exposed, a separate resource, no resource for the asset type, a cross-resource check | 144 |
 | No Terraform attribute mapped yet, or no provider documentation found for the resource | 181 |
-| The generator does not yet handle the query shape (list elements, map or JSON values, complex conditions) | 180 |
-| Other: placeholder values, a query to correct first, a default IaC rule already covers it, the rule would fail every resource | 35 |
+| The generator does not yet handle the query shape (list elements, map or JSON values, complex conditions) | 181 |
+| Other: placeholder values, a query to correct first, a default IaC rule already covers it, the rule would fail every resource | 30 |
 
 The IaC rules, their Terraform tests and the link register are delivered with the library.
 
@@ -268,6 +277,8 @@ deployment or migration. See [ACCESS.md](../ACCESS.md).
 | [cortex-cloud-terraform-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortex-cloud-terraform-preview) | Provisions the managed security service framework for a Cortex Cloud tenant, as code |
 | [prisma-asset-reporter-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/prisma-asset-reporter-preview) | Per-asset compliance findings and vulnerabilities from Prisma Cloud, cross-cloud, by asset type or custom RQL |
 | [cortexcloud-sentinel-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortexcloud-sentinel-preview) | Cortex Cloud in your SIEM: Microsoft Sentinel solution and its AWS OpenSearch + Grafana counterpart |
+| [cortex-dashboards-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortex-dashboards-preview) | Operational dashboards for Cortex Cloud onboarding, coverage, log cost and governance, built and validated as code |
+| [cortex-aof-defense-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortex-aof-defense-preview) | AOF Defense Layer: detection layer, risk register and chain assessment against AI-agent cloud attacks on Cortex Cloud |
 
 ---
 

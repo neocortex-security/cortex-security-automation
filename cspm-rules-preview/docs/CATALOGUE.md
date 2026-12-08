@@ -1,7 +1,7 @@
 # Catalogue — sample rules
 
 A sample of the library: ten rules per cloud, chosen to span the control families. The
-full catalogue (1,166 rules deployable on a Cortex Cloud 2.3 tenant, 26 November 2026)
+full catalogue (1,214 rules deployable on a Cortex Cloud 2.3 tenant, 5 December 2026)
 is delivered with the library; listing every rule here would add length without adding
 evidence. No XQL is shown. Counts by cloud and family are in the [README](../README.md#catalogue).
 
@@ -12,7 +12,7 @@ the validation tenants to count.
 
 ## AWS
 
-10 of 578 rules.
+10 of 601 rules.
 
 | Id | Rule | Severity | Asset type | Family | Framework | Validation |
 |---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ the validation tenants to count.
 
 ## Azure
 
-10 of 347 rules.
+10 of 365 rules.
 
 | Id | Rule | Severity | Asset type | Family | Framework | Validation |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ the validation tenants to count.
 
 ## GCP
 
-10 of 223 rules.
+10 of 230 rules.
 
 | Id | Rule | Severity | Asset type | Family | Framework | Validation |
 |---|---|---|---|---|---|---|

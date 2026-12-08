@@ -2,12 +2,16 @@
 
 Headline items only. Full release notes ship with the binaries.
 
+## 1.2.3 — 2026-12
+- `UPDATE_CUSTOM` on an IaC (AppSec) rule sends the complete rule — name, description,
+  severity, scanner, frameworks, labels, category and sub-category — as `CREATE_CUSTOM`
+  does; the tenant refuses a partial update that changes the definition
+
 ## 1.2.2 — 2026-11
 - Correlation rules: the `Labels` column becomes the issue's alert tags (`--no-tags` to
   switch off); `--collect` reads them back into `Labels`
-- Custom IaC rules: a definition change is sent as the full rule; category and
-  sub-category checked against the tenant's IaC table; `cspmRuleId` carried on update,
-  so IaC rules are linked to their posture rules from the workbook
+- Custom IaC rules: category and sub-category checked against the tenant's IaC table;
+  `cspmRuleId` carried from the workbook, so IaC rules are linked to their posture rules
 - `cortex --collect` reports rules by mode and scanner, and how many are already in the
   standard; standard names with bracket characters no longer break the workbook
 

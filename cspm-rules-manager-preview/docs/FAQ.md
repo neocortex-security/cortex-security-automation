@@ -73,7 +73,7 @@ filter on. Turn it off with `--no-tags`.
 
 **Does it create IaC rules too?**
 Yes, from the same workbook (`Scanner = IAC`): create, replace the definition, and link
-each one to its custom posture rule through `cspmRuleId`. It is how the 333 tested IaC
+each one to its custom posture rule through `cspmRuleId`. It is how the 354 tested IaC
 rules of the [cspm-rules](../../cspm-rules-preview/) library were deployed.
 
 **What permissions does it need?**

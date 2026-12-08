@@ -54,7 +54,7 @@ Measured in November 2026 on lab tenants (Cortex Cloud 2.2 and 2.3).
 | Collect a custom standard's Cortex rules with mapping, one tenant | 4,653 rules (2,633 CSPM, plus IaC, secrets and CI/CD) | about 2 min |
 | Create a custom compliance standard and its controls from the template | 65 controls in 31 new categories | 2-4 min |
 | Correlation rules created from the rules workbook, with all three allowlist stages | 36 of 36 rows deployed, 0 failed | one run |
-| Custom IaC rules created from a rules workbook and linked to their custom posture rules | 333 created, 281 linked | batched runs; the link call retried where the tenant answered 500 |
+| Custom IaC rules created from a rules workbook and linked to their custom posture rules | 354 created, 303 linked | batched runs; the link call retried where the tenant answered 500 |
 | Allowlist seeded from the shipped seed file of vendor scanner and platform addresses | 366 addresses, six role-name patterns | one run |
 | Alert exceptions → issue exceptions, lab migration | 39 dismissed alerts in 20 rule-account groups | 2 runs a day apart (the tenant allows 10 creations per rolling 24 h); ~10 s per exception, 10 in 3.7 min |
 
@@ -111,6 +111,8 @@ deployment or migration. See [ACCESS.md](../ACCESS.md).
 | [cortex-cloud-terraform-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortex-cloud-terraform-preview) | Provisions the managed security service framework for a Cortex Cloud tenant, as code |
 | [prisma-asset-reporter-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/prisma-asset-reporter-preview) | Per-asset compliance findings and vulnerabilities from Prisma Cloud, cross-cloud, by asset type or custom RQL |
 | [cortexcloud-sentinel-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortexcloud-sentinel-preview) | Cortex Cloud in your SIEM: Microsoft Sentinel solution and its AWS OpenSearch + Grafana counterpart |
+| [cortex-dashboards-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortex-dashboards-preview) | Operational dashboards for Cortex Cloud onboarding, coverage, log cost and governance, built and validated as code |
+| [cortex-aof-defense-preview](https://github.com/neocortex-security/cortex-security-automation/tree/main/cortex-aof-defense-preview) | AOF Defense Layer: detection layer, risk register and chain assessment against AI-agent cloud attacks on Cortex Cloud |
 
 ---
 

@@ -28,9 +28,10 @@ append-only so you can see a rule's history.
 **What about controls Cortex Cloud cannot check?**
 They are in the library as **partial**, with the gap written down. A migration that
 silently drops the controls it cannot express is worse than one that documents them.
-A separate coverage-gap document is available to licensed users: controls (including
-AI-service controls) with no or partial Cortex default, and asset types with no posture
-default.
+A separate coverage-gap document is available to licensed users: controls with no or
+partial Cortex default, and asset types with no posture default. Re-read against the 994
+posture defaults in December 2026, it lists 947 controls (155 High) and 27 asset types with
+no posture default; its AI-services companion lists 99 controls and 38 AI asset types.
 
 **Our tagging standard, regions and naming are our own. Do the rules still fit?**
 Yes. Those values are parameters. You fill a values file once — tag keys, approved
@@ -60,7 +61,7 @@ type for the resource; or the check is about the code itself (a lifecycle settin
 hard-coded secret) and has no run-time equivalent.
 
 **Does the library come with IaC rules?**
-Yes: 333 IaC rules created and tested on a lab tenant, written from the library's posture
+Yes: 354 IaC rules created and tested on a lab tenant, written from the library's posture
 rules and from Cortex default posture rules that had no IaC counterpart. Each is validated
 through the tenant's AppSec validation API and tested with a failing and a passing
 Terraform resource. They deploy with the posture rules through the same workbook.

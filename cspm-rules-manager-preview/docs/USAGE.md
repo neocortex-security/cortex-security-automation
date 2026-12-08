@@ -81,7 +81,7 @@ both platforms carries the same control text.
 
 **IaC rules.** Rows with `Scanner = IAC` are custom IaC rules. `--update` creates them
 (`CREATE_CUSTOM`) or replaces their definition (`UPDATE_CUSTOM`; the tenant accepts a
-definition change only as the full rule, so the tool sends the whole rule). The
+definition change only as the full rule, so from 1.2.3 the tool sends the whole rule). The
 category and sub-category are checked against the tenant's IaC category table before
 the call. `cspmRuleId` links the IaC rule to its posture rule; a custom IaC rule can be
 linked only to a custom posture rule, so the posture rule is created first and its id
