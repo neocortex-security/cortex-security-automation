@@ -1,7 +1,7 @@
 # Catalogue — sample rules
 
 A sample of the library: ten rules per cloud, chosen to span the control families. The
-full catalogue (1,214 rules deployable on a Cortex Cloud 2.3 tenant, 5 December 2026)
+full catalogue (1,223 rules deployable on a Cortex Cloud 2.3 tenant, 10 December 2026)
 is delivered with the library; listing every rule here would add length without adding
 evidence. No XQL is shown. Counts by cloud and family are in the [README](../README.md#catalogue).
 
@@ -12,7 +12,7 @@ the validation tenants to count.
 
 ## AWS
 
-10 of 601 rules.
+10 of 607 rules.
 
 | Id | Rule | Severity | Asset type | Family | Framework | Validation |
 |---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ the validation tenants to count.
 
 ## Azure
 
-10 of 365 rules.
+10 of 366 rules.
 
 | Id | Rule | Severity | Asset type | Family | Framework | Validation |
 |---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ the validation tenants to count.
 
 ## GCP
 
-10 of 230 rules.
+10 of 232 rules.
 
 | Id | Rule | Severity | Asset type | Family | Framework | Validation |
 |---|---|---|---|---|---|---|
@@ -86,9 +86,26 @@ The 1 rule in this release.
 |---|---|---|---|---|---|---|
 | ALI-008 | Alibaba RDS instance allows public access / SSL disabled / TDE disabled | High | `ALIBABA_CLOUD_RDS_INSTANCE` | Data services (DB, storage, queues) | CIS Alibaba Cloud 1.x 5.x | Deploys; no assets of the type to check |
 
+## Post-quantum readiness
+
+All 9 rules of the post-quantum readiness set (AWS 6, Azure 1, GCP 2). They find classical public-key cryptography: keys, TLS policies and certificate authorities that a quantum computer will break.
+
+| Id | Rule | Severity | Asset type | Family | Framework | Validation |
+|---|---|---|---|---|---|---|
+| PQC-01 | AWS KMS asymmetric key used for encryption or key agreement | High | `AWS_KMS_KEY_ROTATION_STATUS` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants |
+| PQC-02 | AWS KMS asymmetric signing key uses a classical algorithm | Medium | `AWS_KMS_KEY_ROTATION_STATUS` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants |
+| PQC-03 | GCP KMS asymmetric decryption key uses a classical algorithm | High | `GOOGLE_CLOUD_KMS_CRYPTO_KEYS` | Encryption & key management | NIST IR 8547 | Deploys; counted, no such key on the validation tenants yet |
+| PQC-04 | GCP KMS asymmetric signing key uses a classical algorithm | Medium | `GOOGLE_CLOUD_KMS_CRYPTO_KEYS` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants |
+| PQC-05 | AWS ALB / NLB secure listener without a post-quantum TLS policy | High | `AWS_LOAD_BALANCER` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants |
+| PQC-06 | AWS Classic Load Balancer with HTTPS / SSL listeners (no post-quantum option) | High | `AWS_CLASSIC_LOAD_BALANCER` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants |
+| PQC-07 | AWS Private CA with a classical key valid beyond 2030 | High | `ACM_PCA_CERTIFICATE_AUTHORITY` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants |
+| PQC-10 | Azure Application Gateway HTTPS listener without a post-quantum TLS policy | Low | `AZURE_APPLICATION_GATEWAY` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants; inventory rule |
+| PQC-11 | AWS ACM certificate in use with a classical key algorithm | Low | `ACM_CERTIFICATE` | Encryption & key management | NIST IR 8547 | Counted on two lab tenants; inventory rule |
+
 ## Notes
 
 - **`<TAG_KEY>`** in a rule name is a parameter: the rule is filled with your organisation's value before deployment. See [FORMAT.md](FORMAT.md).
 - **IaC-derived** rules were written to give a default IaC (build-time) rule a posture rule that checks the same control at run time.
 - Framework references are the control the rule serves; a blank means the control came from organisations' own standards.
+- **Post-quantum readiness** rules were written for that purpose, not from Prisma Cloud policies, so their validation is a count on two lab tenants beside a control query. Inventory rules flag every such asset until the provider offers a post-quantum option and are deployed disabled.
 - Kubernetes-API checks and correlation rules are not part of this release.

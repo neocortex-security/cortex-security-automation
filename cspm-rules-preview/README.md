@@ -31,20 +31,20 @@ library is that tail, generalised.
 
 ## Catalogue
 
-Counts as of 5 December 2026: the rules in the library that deploy on a Cortex Cloud 2.3 tenant
+Counts as of 10 December 2026: the rules in the library that deploy on a Cortex Cloud 2.3 tenant
 (rules a Cortex default already covers are not counted).
 
 | Cloud | Posture rules | Correlation rules | Asset types covered | Last validated |
 |---|---|---|---|---|
-| AWS | 601 | 0 | 355 | 2026-12 |
-| Azure | 365 | 0 | 244 | 2026-12 |
-| GCP | 230 | 0 | 99 | 2026-12 |
+| AWS | 607 | 0 | 355 | 2026-12 |
+| Azure | 366 | 0 | 244 | 2026-12 |
+| GCP | 232 | 0 | 99 | 2026-12 |
 | OCI | 17 | 0 | 17 | 2026-10 |
 | Alibaba | 1 | 0 | 1 | 2026-10 |
 | Kubernetes | — | — | — | — |
-| **Total** | **1,214** | **0** | **712** | |
+| **Total** | **1,223** | **0** | **712** | |
 
-Of the 1,214, 88 deploy cleanly but could not be checked against a population, because the
+Of the 1,223, 88 deploy cleanly but could not be checked against a population, because the
 validation tenants hold no assets of that type (AWS 28, Azure 25, GCP 20, OCI 14, Alibaba 1).
 Kubernetes-API checks and correlation rules are not part of this release.
 
@@ -53,16 +53,16 @@ exported through the rule API in November and again on 4 December 2026):
 
 | Cloud | Library rules | Cortex default rules | Asset types, library | Asset types, defaults | Library asset types with no default rule |
 |---|---|---|---|---|---|
-| AWS | 601 | 382 | 355 | 112 | 259 |
-| Azure | 365 | 285 | 244 | 64 | 190 |
-| GCP | 230 | 213 | 99 | 45 | 69 |
+| AWS | 607 | 382 | 355 | 112 | 259 |
+| Azure | 366 | 285 | 244 | 64 | 190 |
+| GCP | 232 | 213 | 99 | 45 | 69 |
 | OCI | 17 | 66 | 17 | 23 | 10 |
 | Alibaba | 1 | 48 | 1 | 11 | 0 |
-| **Total** | **1,214** | **994** | **712** | **255** | **523** |
+| **Total** | **1,223** | **994** | **712** | **255** | **523** |
 
 An asset type counts once in the total, so the per-cloud figures in the last column do not add up to it.
 
-Severity, library vs defaults: High 181 vs 106, Medium 520 vs 405, Low 513 vs 177,
+Severity, library vs defaults: High 186 vs 106, Medium 522 vs 405, Low 515 vs 177,
 Informational 0 vs 306.
 
 Where the defaults stop: read check by check against the same 994 defaults in December 2026,
@@ -76,7 +76,7 @@ By control family — [docs/CATALOGUE.md](docs/CATALOGUE.md) shows ten sample ru
 | Family | Rules |
 |---|---|
 | Logging & monitoring | 133 |
-| Encryption & key management | 168 |
+| Encryption & key management | 177 |
 | Network exposure | 227 |
 | Identity & access | 190 |
 | Tagging, naming, governance | 148 |
@@ -84,6 +84,23 @@ By control family — [docs/CATALOGUE.md](docs/CATALOGUE.md) shows ten sample ru
 | Data services (DB, storage, queues) | 117 |
 | Compute & containers | 85 |
 | AI services | 81 |
+
+## Post-quantum readiness rules
+
+New in this release: 9 rules that find classical public-key cryptography a quantum computer will break, so
+the estate can be moved to post-quantum algorithms in priority order. They were written for this purpose, not
+translated from Prisma Cloud policies, and no Cortex default checks these conditions.
+
+| What the rules find | Rules | Severity |
+|---|---|---|
+| Key exchange and encryption (data recorded now can be decrypted later): AWS and GCP KMS asymmetric encryption keys, ALB / NLB secure listeners without a post-quantum TLS policy, Classic Load Balancers terminating TLS | 4 | High |
+| Signatures and certificate authorities: AWS and GCP KMS classical signing keys, AWS Private CA with a classical key valid beyond 2030 | 3 | High / Medium |
+| Inventory, where the provider has no post-quantum option yet (deployed disabled): Azure Application Gateway HTTPS listeners, ACM certificates in use | 2 | Low |
+
+Each rule passed the rule API and was counted on two lab tenants with a control query beside it. The load
+balancer rule was seen both ways on real resources: listeners on post-quantum policies were left alone,
+listeners on older policies were flagged. The rules deploy with their own compliance standard, one control per
+row of the table above. The full list is in [docs/CATALOGUE.md](docs/CATALOGUE.md#post-quantum-readiness).
 
 ## One library, your values — parameterised rules
 

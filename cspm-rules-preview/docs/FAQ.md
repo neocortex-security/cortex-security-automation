@@ -78,6 +78,13 @@ expose, a check across two resources), or the attribute or query shape has not b
 handled yet. The reason is recorded for every rule, and the second group shrinks with
 each release.
 
+**Does the library cover post-quantum cryptography?**
+Yes, from this release: 9 rules find classical public-key cryptography in AWS, Azure and GCP - KMS keys,
+TLS policies on load balancers, private certificate authorities and certificates. Seven point at something
+that can be changed today; two are inventory for services with no post-quantum option yet and are deployed
+disabled. Internet-facing services observed without post-quantum key exchange are not posture rules (the rule
+API does not accept their asset type); they are reported on a dashboard instead.
+
 **How do I deploy it?**
 With `cspm-rules-manager cortex --update` from the delivered workbook, after filling the
 per-tenant parameter file. One reviewed run; refusals (rule API not yet accepting a
