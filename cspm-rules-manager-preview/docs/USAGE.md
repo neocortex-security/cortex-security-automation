@@ -47,6 +47,8 @@ cspm-rules-manager appsec      --cspm-excel … --appsec-excel … --output … 
 cspm-rules-manager exceptions  [--collect | --update] [--dry-run]
 cspm-rules-manager correlation [--collect | --update] [--dry-run]
 cspm-rules-manager allowlist   [--collect [--seed-file <csv>] | --update] [--dry-run]
+cspm-rules-manager policy      --standard <name> [--profile] [--asset-group <name|id>] [--dry-run]
+cspm-rules-manager standards   --rules <workbook> [--crosswalk <csv>] [--keywords <csv>]
 cspm-rules-manager <subcommand> --help
 cspm-rules-manager --version
 ```
@@ -86,6 +88,11 @@ category and sub-category are checked against the tenant's IaC category table be
 the call. `cspmRuleId` links the IaC rule to its posture rule; a custom IaC rule can be
 linked only to a custom posture rule, so the posture rule is created first and its id
 written into the row.
+
+**Mapping rules to a standard.** System-default rules are mapped with `ADD` / `REMOVE`
+like custom rules. There is no limit of 100 mappings per rule (measured: default rules
+already carry up to 151). When the rule API answers 5xx or not at all, the rule is read
+back and the update sent again, up to three times, rather than recorded as refused.
 
 `--collect` reports the rules by mode (default or custom) and scanner, and how many are
 already in the standard. Standard names with characters a workbook sheet cannot carry
@@ -152,6 +159,16 @@ not part of one another (`prod` also matches `non-prod`). `--collect` puts the t
 into `Labels`. A rule of informational severity counts hits but raises no issue, so its
 tags are never seen; the tool says so in `Reason`.
 
+**Issue description and fields.** The issue description is the rule name followed by
+one labelled line per known output column (user, ARN, account, source address, event).
+The user and source address are mapped to the issue's own fields under both the API and
+console names. Do not save a tool-deployed rule in the console: the console form writes
+only its own field mappings and drops the others. Change the workbook and update.
+
+**Reading the tenant's rules.** The rule listing can repeat one rule and omit another
+around a page boundary; `--collect` and `--update` read until the counts of rows and rule
+ids agree, and say so when a second read was needed.
+
 **Real-time or Scheduled.** A rule is Real-time when its query allows it. A rule that
 reads the allowlist cannot be Real-time, so it is deployed Scheduled, hourly, with a
 search window equal to the schedule; detection is then up to an hour behind ingestion.
@@ -190,6 +207,61 @@ workbook with one sheet each.
 resource with an expiry (`exceptions`). An issue *exclusion* rule suppresses a whole
 rule's issues (`exceptions --mechanism exclusion`). The *allowlist* is what correlation
 rules read so they never alert on known-good sources (`allowlist`, `correlation`).
+
+
+### `policy` — make a custom standard report
+
+A standard with mapped rules reports nothing by itself. `policy` creates the two objects
+it needs, from the rules workbook `cortex --update` wrote:
+
+- a **cloud security policy**: the custom rules it lists raise issues on the assets it covers;
+- a **compliance assessment profile** (`--profile`): runs the standard on one asset group
+  and sends the report.
+
+| Flag | Does |
+|---|---|
+| `--standard` | The custom standard on the tenant |
+| `--asset-group` | A group by name or id; otherwise chosen from the rules' cloud types — one group covering them all, or one per cloud with one profile each, or a numbered list to choose from |
+| `--list-asset-groups [cloud\|<word>]` | List the tenant's asset groups, or only the cloud-type groups |
+| `--all-assets` | Policy on all assets (a profile still runs on a group) |
+| `--include-default` | Put the system-default rules mapped to the standard in the policy too; without it they are left to the tenant's existing policies |
+| `--profile`, `--report-type`, `--frequency`, `--report-to` | The profile, its report format (`ALL`, `PDF`, `CSV`, `NONE`), cron schedule and recipients |
+| `--yes`, `--dry-run` | Update an existing profile without asking; print every write and send none |
+
+A tenant allows one assessment profile per standard and asset group; the tool finds an
+existing one under another name and asks before updating it.
+
+### `standards` — propose a rule-to-control mapping
+
+Offline. Reads the rules workbook `cortex --collect` wrote for the standard and proposes
+a control for each rule:
+
+| Evidence | From |
+|---|---|
+| Crosswalk | The built-in framework controls the rule already carries in Cortex (for example a NIST CSF clause), matched to the standard's controls by a CSV `Framework, Clause, Control` |
+| Keywords | A CSV of patterns per control, tried in order on the rule name, then on its text |
+
+| Confidence | When |
+|---|---|
+| High | keyword on the name and the crosswalk agree on the control or its category |
+| Medium | one of the two |
+| Low | keyword on the rule text only |
+
+The output holds a `Mapping` sheet at the chosen confidence and a `Candidates` sheet with
+every proposal and its reasons. After review, the mapping tool writes it into the rules
+workbook as `Included = ADD` + `Control`, and `cortex --update` maps the rules.
+
+### Recreating a standard on another tenant
+
+1. On the source tenant: `cortex --collect` the standard, then export its mapping with the
+   mapping tool (one row per rule and control, plus the full rows of its custom rules).
+2. On the target: `cortex --create-standard` from the same template, `cortex --collect`,
+   apply the mapping (dry run first), `cortex --update`, then `policy --profile`.
+
+Rules are matched by id, then by name where the name is unique on both sides; custom rules
+missing on the target are added as rows to create; rules not found are listed. The
+default rule set differs between tenants and releases, so the not-found list is part of
+the record.
 
 ## Common flags
 

@@ -13,8 +13,8 @@ created or patched, and the tool refuses to run validation against a production 
 
 **What is the workbook convention?**
 `Included` is the instruction (`CREATE_CUSTOM`, `UPDATE_CUSTOM`, `ADD`, `REMOVE`,
-`LABEL`); `Reason` is the tool's answer per row. The same convention across all four
-subcommands, so one review habit covers the whole migration.
+`LABEL`); `Reason` is the tool's answer per row. The same convention across every
+subcommand, so one review habit covers the whole migration.
 
 **Does it handle Cortex compliance standards?**
 Yes — `cortex --create-standard` builds a custom standard and its controls from the
@@ -23,6 +23,25 @@ same text on both platforms. Cortex standards are flat (controls with category a
 subcategory, no requirement / section levels); the tool maps the template onto that
 and uses the compliance API that rules can actually be mapped to — there are two, and
 they do not see each other's standards.
+
+**Can it make a custom standard actually report?**
+Yes. A standard with mapped rules reports nothing until it has a cloud security policy
+and a compliance assessment profile. `policy` creates both from the rules workbook, on an
+asset group chosen from the rules' cloud types, with the report format, schedule and
+recipients you give it.
+
+**How do I decide which rules belong in each control?**
+`standards` proposes it: from the built-in framework controls each rule already carries
+in Cortex (through a crosswalk to your standard) and from keywords per control, each
+proposal with a confidence and its reasons. You review the proposals; nothing is mapped
+until `cortex --update` runs on the reviewed workbook. Example: an NCSC CAF 4.0 standard
+of 41 controls, with 447 default rules mapped, was deployed this way on a lab tenant.
+
+**Can a standard be copied to another tenant?**
+It is rebuilt rather than copied: the mapping is exported from the source tenant and
+applied to the target's rules workbook, rules matched by id then by unique name, custom
+rules missing on the target created, rules not found listed. Every id is new on the
+target.
 
 **What does `appsec` actually do?**
 Pairs each translated CSPM rule with an existing AppSec IaC rule by name, then by asset
@@ -81,7 +100,8 @@ Prisma: read for `--collect`, policy write for `--update` / `--create-standard`,
 alerts read for `exceptions --collect`. Cortex: a standard or advanced API key with
 rule read / write and compliance management; issue-exception management for
 `exceptions --update`; correlation rule and lookup dataset management for `correlation`
-and `allowlist`. Exact roles in the private repository's SECURITY.md.
+and `allowlist`; cloud security policy and compliance assessment profile management for
+`policy`. Exact roles in the private repository's SECURITY.md.
 
 **Does it need Python?**
 No. It ships as a binary for macOS (arm64) and Linux (x86_64) with an installation

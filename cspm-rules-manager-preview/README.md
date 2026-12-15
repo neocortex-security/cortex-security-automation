@@ -18,7 +18,7 @@ doing it from ad-hoc scripts does not survive the second tenant.
 
 ## What cspm-rules-manager does
 
-One binary, six subcommands, one workbook convention. Every change to a tenant goes
+One binary, eight subcommands, one workbook convention. Every change to a tenant goes
 through a workbook a human has reviewed.
 
 | Subcommand | Side | Does |
@@ -29,6 +29,12 @@ through a workbook a human has reviewed.
 | `exceptions` | both | Carry Prisma alert exceptions (dismissed / snoozed) to Cortex issue exceptions: collect, resolve policy → rule, review, create idempotently — with the tenant's creation quota measured and planned around. Optionally creates whole-rule issue exclusion rules instead |
 | `correlation` | Cortex | Correlation rules from the same rules workbook: the translated IAM, audit-event and network policies, or an export of the tenant's rules. Creates and updates them, chooses Real-time or Scheduled, writes the filters that read the allowlist, and turns the row's labels into the issue's alert tags |
 | `allowlist` | Cortex | Known-good IPs and identities that correlation rules ignore, kept in two lookup datasets and managed from a workbook with `ADD` / `REMOVE`, expiry dates and an optional seed file of vendor scanner addresses |
+| `policy` | Cortex | The cloud security policy and the compliance assessment profile that make a custom standard report: asset group chosen from the rules' cloud types, report format, schedule and recipients |
+| `standards` | offline | Proposes which rules belong to which control of a custom standard — from the built-in framework controls each rule already carries and a keyword file — with a confidence and the reasons, ready for review |
+
+A companion **mapping tool** exports a deployed standard's rule-to-control mapping and
+applies it to another tenant, so a custom standard is rebuilt from files rather than by
+hand: every id is new on the target, only names carry over.
 
 A companion **rule test pipeline** (Terraform fixtures for AWS / Azure / GCP + runner)
 provisions a deliberately misconfigured resource in a lab account, confirms the
@@ -41,13 +47,15 @@ cspm-rules-manager appsec      --cspm-excel … --appsec-excel … --output … 
 cspm-rules-manager exceptions  --collect | --update [--dry-run]           --config <customer>.ini
 cspm-rules-manager correlation --collect | --update [--dry-run]           --config <customer>.ini
 cspm-rules-manager allowlist   --collect [--seed-file <csv>] | --update [--dry-run]  --config <customer>.ini
+cspm-rules-manager policy      --standard <name> [--profile] [--dry-run]  --config <customer>.ini
+cspm-rules-manager standards   --rules <workbook> --crosswalk <csv> --keywords <csv>
 ```
 
 Run any subcommand without an action flag for a numbered menu.
 
 ## Results
 
-Measured in November 2026 on lab tenants (Cortex Cloud 2.2 and 2.3).
+Measured in November and December 2026 on lab tenants (Cortex Cloud 2.2 and 2.3).
 
 | Task | Scale | Time |
 |---|---|---|
@@ -55,6 +63,7 @@ Measured in November 2026 on lab tenants (Cortex Cloud 2.2 and 2.3).
 | Create a custom compliance standard and its controls from the template | 65 controls in 31 new categories | 2-4 min |
 | Correlation rules created from the rules workbook, with all three allowlist stages | 36 of 36 rows deployed, 0 failed | one run |
 | Custom IaC rules created from a rules workbook and linked to their custom posture rules | 354 created, 303 linked | batched runs; the link call retried where the tenant answered 500 |
+| A custom standard for NCSC CAF 4.0 deployed end to end: controls, rule mapping, policy, assessment profile | 41 controls in 14 categories; 447 system-default rules mapped to 15 controls; policy and profile on a three-cloud asset group | rule mapping in two runs (290 in 35 min, then 157 in 32 min, 0 failed); every other step one run |
 | Allowlist seeded from the shipped seed file of vendor scanner and platform addresses | 366 addresses, six role-name patterns | one run |
 | Alert exceptions → issue exceptions, lab migration | 39 dismissed alerts in 20 rule-account groups | 2 runs a day apart (the tenant allows 10 creations per rolling 24 h); ~10 s per exception, 10 in 3.7 min |
 
@@ -69,6 +78,11 @@ Prisma policies ──prisma --collect──► workbook ──rql2xql──► 
 IAM / event / network policies ──rql2xql──► same workbook ──correlation --update──► Cortex correlation rules
                                                                     ▲ reads
                     allowlist --collect --seed-file ──► review ──allowlist --update──► lookup datasets
+
+Template ──cortex --create-standard──► standard + controls
+cortex --collect ──standards──► proposed mapping ──review──► cortex --update ──► rules mapped
+                                                             policy --profile ──► policy + assessment profile ──► report
+Deployed standard ──export mapping──► mapping file ──apply on another tenant──► same standard, new ids
 ```
 
 `cspm-rules-manager` is the collection, deployment and testing half; translation is
