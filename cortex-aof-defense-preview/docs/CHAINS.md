@@ -5,29 +5,43 @@ One credential-led attack chain per cloud, six steps after entry. **Posture** ru
 (`cloud_audit_logs`) find the acts. Rule texts and the full catalogue are in the
 private repository.
 
-## Rules by step (8 December 2026)
+## Rules by step (15 December 2026)
 
 | Step | What the rules look for | AWS | Azure | GCP |
 |---|---|---|---|---|
 | 1 | Unauthenticated entry points: function URLs, anonymous HTTP triggers, public services | posture | posture | posture |
-| 2 | Secrets in readable configuration: function settings, task definitions, stack parameters, parameter stores | posture | posture | posture |
-| 3 | Probing a stolen credential: DryRun or denied calls, attack-framework user agents, deployment validation | correlation | correlation | correlation |
+| 2 | Secrets in readable configuration: function settings, task definitions, stack parameters, parameter stores, VM disks | posture + hourly twin | posture + hourly twin | posture + hourly twin |
+| 3 | Probing a stolen credential: DryRun or denied calls, attack-framework user agents, identity checks from the internet, deployment validation, the bait | correlation | correlation | correlation |
 | 4 | Long-lived keys and client secrets, and their use from outside | both | both | both |
 | 5 | Trust to other accounts or federated identities without scoping | posture | both | both |
 | 6 | Administrative rights held by workload identities | both | both | both |
 
-| | AWS | Azure | GCP |
-|---|---|---|---|
-| Posture rules on the lab tenant | 12 | 12 | 8 |
-| Correlation rules on the lab tenant | 6 | 8 | 6 |
+| On the lab production tenant | AWS | Azure | GCP | Total |
+|---|---|---|---|---|
+| Posture rules (one compliance standard) | 12 | 12 | 8 | 32 |
+| Hourly twins | 4 | 2 | 1 | 7 |
+| Correlation rules | 7 | 9 | 7 | 23 |
+| — of which Real Time | 4 | 1 | 2 | 7 |
 
-Two kinds of rule matter more than the rest:
+The assessment also reads checks that are not deployed rules: secrets found by agentless
+disk scanning, alone and on a publicly reachable VM, and — where the tenant has AppSec or
+image findings — cloud credentials in code and secrets in images and workloads.
 
+## Rules that matter more than the rest
+
+- **The bait (tripwire).** One planted credential that validates like a real key and can
+  do nothing, placed where the step-2 rules look, with a critical Real Time rule on its
+  first use. Its baseline is zero by construction: nobody has a reason to use it.
 - **Composite rules** join two steps on one identity — a long-lived credential on an
   identity that also holds administrative rights — because a path is more useful than two
   findings.
-- **A speed rule** flags one identity performing several kinds of chain act in a short
-  time, which is how an agent differs from a person.
+- **The speed rule**, once per cloud: one identity performing three different kinds of
+  chain act within the hour. At two kinds the lab saw 162 windows a day; at three, none
+  once the cloud provider's own service identity is left out.
+- **Hourly twins.** The step-2 posture rules again as Scheduled correlation rules over the
+  inventory. Custom posture rules report once a day; the twins report at the next hourly
+  run. The posture rule stays for the compliance standard. A twin can also cover an asset
+  type the posture rule API does not accept (Azure web app settings).
 
 ## The risk register
 
