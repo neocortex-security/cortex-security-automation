@@ -8,20 +8,20 @@ resources in a test account; proof acts are plain scripted calls.
 **What does it need?**
 A Cortex Cloud tenant with the clouds concerned onboarded and their audit logs ingested.
 Real Time correlation rules need the matching licence; without it the same rules run
-Scheduled, every 10 minutes or hourly. Containment needs an AWS automation integration;
+Scheduled. Containment needs an AWS automation integration;
 without one, issues are still enriched and notified. AppSec, DSPM and identity findings
 are used where the tenant has them and are not required.
 
 **How fast does it detect?**
 On the lab, the bait in 76 seconds and a framework user agent in about five minutes on a
-Real Time tenant. Other acts within the hour. New step-2 conditions at the next hourly
-run, through the hourly twins.
+Real Time tenant. Without Real Time the same rules run on a schedule and the alert follows
+within it; the enriched notification follows the issue within minutes. New step-2
+conditions are picked up by the hourly twins.
 
 **Why hourly twins?**
-Measured on the lab: issues of custom posture rules are raised in one window a day,
-although the inventory takes most new resources within hours. A chain that runs in
-minutes cannot wait a day. A Scheduled correlation rule over the inventory runs every
-hour, so the step-2 rules — the ones that rate an estate HIGH — run in both forms.
+A chain that runs in minutes should be met by checks that run often. The step-2 rules —
+the ones that rate an estate HIGH — therefore run in two forms: as posture rules in the
+compliance standard, and as Scheduled correlation rules over the inventory, every hour.
 
 **Is the bait safe?**
 It is an identity with an explicit deny-all policy: its key validates and can do nothing.
@@ -35,18 +35,34 @@ No. The defaults are mapped first; a new rule is written only where a step is no
 covered or the existing rule cannot be counted. The register lists both.
 
 **Does it duplicate the Cortex Analytics alerts?**
-No. Every correlation rule was read against the Analytics alert reference. Four have a
-built-in on the same idea, but those built-ins are rated Informational, and an
-Informational alert never raises an issue, so they cannot be acted on. Built-ins rated
-Low or above are read by the assessment beside the layer's own alerts.
+No. Every correlation rule was read against the Analytics alert reference, and a rule is
+written only where the layer needs an issue a team can act on. The built-in alerts are
+read by the assessment beside the layer's own.
 
 **Why posture rules and joins rather than graph rules?**
-Cortex graph rules cannot be created through an API, so they cannot be deployed or tested
-as code. Composite posture rules and queries over the issues dataset can.
+Because everything in the layer is deployed and tested as code. Composite posture rules
+and queries over the issues dataset can be built, counted and deployed by script.
 
 **Does the response change anything on its own?**
 No. Enrichment and notification run by themselves; containment runs only after a person
-approves, and every action is reversible.
+approves, and every action is reversible. The same holds for the allowlist: the playbook
+can ask whether a known identity should be allowlisted, and adds one exact entry with an
+expiry only after a person answers Yes. The bait is never offered.
+
+**Is an AI model used?**
+In one place, and never to detect or decide. After the enrichment, the tenant's built-in
+model is given a one-line summary that the enrichment script wrote — fixed words and
+validated values, no free text from the estate — and returns a verdict, reasons and next
+checks. A second script checks the answer before it is shown, and the notification marks
+it as advice. Escalation, the decision to notify, containment and the allowlist question
+are fixed rules that run before the model is asked. The step can be switched off, and a
+notification goes out without it when it fails.
+
+**Does it use AI agents?**
+Not yet. The attacker in scope is itself a model-driven tool that can choose names in the
+estate, so anything that puts estate text in front of a defender's model is added slowly:
+a read-only investigation agent is the next step under evaluation, with consequential
+actions staying behind a person's approval.
 
 **How is a rule called proven?**
 Only when it has fired: on a deliberate act from an ingested account, or on its known-bad

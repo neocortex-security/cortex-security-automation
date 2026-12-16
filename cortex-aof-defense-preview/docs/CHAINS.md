@@ -5,7 +5,7 @@ One credential-led attack chain per cloud, six steps after entry. **Posture** ru
 (`cloud_audit_logs`) find the acts. Rule texts and the full catalogue are in the
 private repository.
 
-## Rules by step (15 December 2026)
+## Rules by step (16 December 2026)
 
 | Step | What the rules look for | AWS | Azure | GCP |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ private repository.
 | On the lab production tenant | AWS | Azure | GCP | Total |
 |---|---|---|---|---|
 | Posture rules (one compliance standard) | 12 | 12 | 8 | 32 |
-| Hourly twins | 4 | 2 | 1 | 7 |
+| Hourly twins (also on the lab development tenant) | 4 | 2 | 1 | 7 |
 | Correlation rules | 7 | 9 | 7 | 23 |
 | — of which Real Time | 4 | 1 | 2 | 7 |
 
@@ -35,13 +35,12 @@ image findings — cloud credentials in code and secrets in images and workloads
 - **Composite rules** join two steps on one identity — a long-lived credential on an
   identity that also holds administrative rights — because a path is more useful than two
   findings.
-- **The speed rule**, once per cloud: one identity performing three different kinds of
-  chain act within the hour. At two kinds the lab saw 162 windows a day; at three, none
-  once the cloud provider's own service identity is left out.
+- **The speed rule**, once per cloud: one identity performing several different kinds of
+  chain act in a short time. The threshold was set by measurement, so that the lab
+  baseline is zero.
 - **Hourly twins.** The step-2 posture rules again as Scheduled correlation rules over the
-  inventory. Custom posture rules report once a day; the twins report at the next hourly
-  run. The posture rule stays for the compliance standard. A twin can also cover an asset
-  type the posture rule API does not accept (Azure web app settings).
+  inventory, so the exposures an agent would use first are checked every hour. The posture
+  rule stays for the compliance standard.
 
 ## The risk register
 
