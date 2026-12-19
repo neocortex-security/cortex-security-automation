@@ -3,15 +3,8 @@
 > **Preview repository.** Goal, attack chains, method and a summary of the rules and of
 > where the work stands. Rule texts, round files, fixtures, the bait kit, the register,
 > the assessment and response automation and the deployment guide are in the private
-> repository — see [Getting the full tooling](#getting-the-full-tooling).
->
-> **Status: work in progress.** The layer is live on two lab tenants. On AWS, a probing
-> call raised an issue in 5 minutes and the bait credential raised a critical issue in
-> 76 seconds; the response now runs on every issue of the lab development tenant and mails
-> an enriched report with an AI triage note. No rule has yet been proven on a purpose-built
-> fixture, and nothing has yet been proven on Azure or GCP. See
-> [docs/STATUS.md](docs/STATUS.md), or the whole solution on one page:
-> [docs/SUMMARY.md](docs/SUMMARY.md).
+> repository — see [Getting the full tooling](#getting-the-full-tooling). The whole
+> solution on one page: [docs/SUMMARY.md](docs/SUMMARY.md).
 
 ## The problem
 
@@ -99,21 +92,16 @@ A rule is not called proven until it has fired on a fixture or a deliberate act.
 
 Method: [docs/METHOD.md](docs/METHOD.md).
 
-## Where it stands (16 December 2026)
+## Where it stands
 
 | | AWS | Azure | GCP |
 |---|---|---|---|
-| Posture rules, lab production tenant | 12 | 12 | 8 |
-| Hourly twins of the step-2 rules, both lab tenants | 4 | 2 | 1 |
-| Correlation rules, lab production tenant (Real Time) | 7 (4) incl. the tripwire | 9 (1) | 7 (2) |
-| Correlation rules, lab development tenant | 7, Scheduled | 9, Scheduled | 7, Scheduled |
-| Proven by a deliberate act | framework user agent: issue in 5 min 10 s; bait key: critical issue in 76 s (Real Time), and on the Scheduled tenant on fresh calls | not yet | not yet |
-| Fixtures | written, not applied | written, not applied | written, not applied |
+| Posture rules | 12 | 12 | 8 |
+| Hourly twins of the step-2 rules | 4 | 2 | 1 |
+| Correlation rules, the tripwire included | 7 | 9 | 7 |
 
-The hourly twins raised 13 issues at their first run. The chain assessment (46 checks and
-23 alert sources) is deployed on both lab tenants. On the lab development tenant the
-response runs on every AOF issue: enrichment, an AI triage note, and the report by e-mail
-within minutes. Summary: [docs/STATUS.md](docs/STATUS.md).
+Work in progress, on lab tenants. What has been proven and what has not:
+[docs/STATUS.md](docs/STATUS.md).
 
 ## Documentation
 

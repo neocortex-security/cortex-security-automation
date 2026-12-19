@@ -76,7 +76,9 @@ has not been measured.
 It runs only when the playbook input allows it, an AWS automation integration is present,
 and a person answers Yes. The bait user, platform identities and allowlisted identities
 are never targets. A tenant without the integration still gets the notification. Azure and
-GCP issues are enriched and notified, not contained. Not yet carried out on a tenant.
+GCP issues are enriched and notified, not contained. Carried out on both lab tenants from
+an answer given in the mail, and undone; a No was recorded with nothing changed. Either way
+the person is told by mail and the issue is resolved.
 
 ## The allowlist question
 

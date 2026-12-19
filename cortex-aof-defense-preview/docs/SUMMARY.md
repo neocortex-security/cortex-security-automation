@@ -19,7 +19,7 @@ flowchart LR
 | Part | What is deployed (lab production tenant) | What it gives |
 |---|---|---|
 | Map | 32 posture rules in one compliance standard; 7 of them again as hourly checks | The exposures an agent would use first, per attack step, found within the hour for the worst |
-| Detect | 22 correlation rules on the cloud audit log, 6 of them Real Time | The acts themselves: key probing, failure patterns, several kinds of chain act by one identity |
+| Detect | 22 correlation rules on the cloud audit log | The acts themselves: key probing, failure patterns, several kinds of chain act by one identity |
 | Bait | One credential that can do nothing, and one critical rule on its use | A signal with no innocent explanation |
 | Respond | A playbook, four scripts, one AI prompt | A report by e-mail, Teams or Slack: who read the bait, what the identity did, whether the inventory knows it, whether the address is a known platform's; then an AI note with a verdict and next checks |
 | Assess, record | A script, two playbooks, a dashboard, a risk register per cloud | Where the estate stands today and how it moves |
@@ -33,17 +33,18 @@ flowchart LR
 
 **Measured on the lab (December 2026).**
 
-- Bait credential used: critical issue after 76 seconds with a Real Time rule; without Real Time, raised
-  within the rule's schedule.
+- Bait credential used: critical issue after 76 seconds.
 - A call with an attack framework's user agent: issue after 5 minutes 10 seconds.
 - Hourly checks: 13 issues at their first run.
-- Response: an enriched report with an AI note within minutes of the issue; every use of the bait notified.
+- Response, end to end on both lab tenants: an enriched report with an AI note, every use of the bait notified,
+  containment approved from the mail and carried out, a refusal recorded with nothing changed, and the issue
+  resolved either way.
 - Nearly every act rule has a baseline of zero alerts a day.
 
 **Not yet shown.**
 
 - No rule has fired on a purpose-built fixture; no deliberate act has been tested on Azure or GCP.
-- Containment has not been carried out on a tenant; no allowlist entry has been made from a question.
+- No allowlist entry has yet been made from a question.
 - How often the AI note is right is not measured. No agent is built: the note is a prompt, not an investigator.
 
 **Where to read more.** [CHAINS.md](CHAINS.md), [METHOD.md](METHOD.md), [RESPONSE.md](RESPONSE.md),

@@ -7,16 +7,15 @@ resources in a test account; proof acts are plain scripted calls.
 
 **What does it need?**
 A Cortex Cloud tenant with the clouds concerned onboarded and their audit logs ingested.
-Real Time correlation rules need the matching licence; without it the same rules run
-Scheduled. Containment needs an AWS automation integration;
+Containment needs an AWS automation integration;
 without one, issues are still enriched and notified. AppSec, DSPM and identity findings
 are used where the tenant has them and are not required.
 
 **How fast does it detect?**
-On the lab, the bait in 76 seconds and a framework user agent in about five minutes on a
-Real Time tenant. Without Real Time the same rules run on a schedule and the alert follows
-within it; the enriched notification follows the issue within minutes. New step-2
-conditions are picked up by the hourly twins.
+On the lab, the bait raised a critical issue in 76 seconds and a call with an attack
+framework's user agent raised one in about five minutes. How fast a given tenant detects
+depends on its licence and configuration; that is measured during an engagement, not
+published.
 
 **Why hourly twins?**
 A chain that runs in minutes should be met by checks that run often. The step-2 rules —

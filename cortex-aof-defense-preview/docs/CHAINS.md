@@ -21,7 +21,6 @@ private repository.
 | Posture rules (one compliance standard) | 12 | 12 | 8 | 32 |
 | Hourly twins (also on the lab development tenant) | 4 | 2 | 1 | 7 |
 | Correlation rules | 7 | 9 | 7 | 23 |
-| — of which Real Time | 4 | 1 | 2 | 7 |
 
 The assessment also reads checks that are not deployed rules: secrets found by agentless
 disk scanning, alone and on a publicly reachable VM, and — where the tenant has AppSec or

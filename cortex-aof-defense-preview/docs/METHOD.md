@@ -26,6 +26,6 @@ until it has fired.
 | Deterministic XQL, no model in the detection path | Every alert can be explained from its rule text |
 | Known-good callers allowlisted by exact value, in lookups, with expiry | Broad patterns hide attackers; platform identities are listed by name |
 | Every correlation rule outputs the cloud account | So each issue carries the account and the platform can group issues into one case |
-| A Real Time rule is proven with a real event | A rule that matches as a query has not yet shown that it fires in real time; every new Real Time rule is tested with a deliberate act |
+| A rule is proven with a real event | A rule that matches as a query has not yet shown that it raises an issue; every new act rule is tested with a deliberate act |
 | Busy signals are aggregated and suppressed | A per-event rule on a busy signal raised one issue per event; one row per key and address, with suppression per identity, brought it to a handful a day |
 | A detection that depends on a log feed needs a check that the feed is alive | On the lab, a change in a cloud account stopped the tenant reading its audit log for a night; every rule on that account was blind until it was found |
