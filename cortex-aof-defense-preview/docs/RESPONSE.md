@@ -1,9 +1,9 @@
 # Response — summary
 
-**Runs on every AOF issue of the lab development tenant** (16 December 2026): the issue is enriched,
-an AI triage note is added, and a report is mailed. Containment and allowlisting are
-proposed and wait for a person. On the lab production tenant it is deployed and not yet
-run end to end.
+**Runs on every AOF issue of both lab tenants** (since 18 December 2026): the issue is
+enriched, an AI triage note is added, and a report is mailed. Containment and allowlisting
+are proposed and wait for a person. Run end to end on both tenants, from the bait being
+used to the identity contained, or the containment declined, and the issue resolved.
 
 ```mermaid
 flowchart TB
@@ -39,7 +39,11 @@ flowchart TB
   view of the source address.
 
 A query that fails is tried once more; a part that could not be read says so, and is
-never shown as empty.
+never shown as empty. Who read the bait is read on AWS; for the Azure and GCP bait the
+report says it was not read and names where to look.
+
+Every query of the enrichment was measured for its cost, and the costly ones are bounded,
+so a tenant's daily query allowance is not spent by a burst of issues.
 
 ## Escalation and notification
 
@@ -86,4 +90,4 @@ The allowlist silences every rule that reads it for one identity, so an entry ma
 issue follows fixed rules: never for the bait, a chain or an escalated issue; only for an
 identity the asset inventory holds; a person answers, by e-mail or in the case; one exact
 entry with an expiry and a comment naming the issue. Off by default. The question has been
-sent on the lab; an entry has not yet been made from one.
+sent on the lab, and an entry has been made from a Yes in the e-mail.

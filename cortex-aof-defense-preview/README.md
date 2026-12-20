@@ -99,6 +99,7 @@ Method: [docs/METHOD.md](docs/METHOD.md).
 | Posture rules | 12 | 12 | 8 |
 | Hourly twins of the step-2 rules | 4 | 2 | 1 |
 | Correlation rules, the tripwire included | 7 | 9 | 7 |
+| Bait (a planted credential and its rule) | Live | Kit built, not yet deployed | Kit built, not yet deployed |
 
 Work in progress, on lab tenants. What has been proven and what has not:
 [docs/STATUS.md](docs/STATUS.md).
