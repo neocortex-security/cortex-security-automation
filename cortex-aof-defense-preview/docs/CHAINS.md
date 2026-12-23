@@ -5,7 +5,7 @@ One credential-led attack chain per cloud, six steps after entry. **Posture** ru
 (`cloud_audit_logs`) find the acts. Rule texts and the full catalogue are in the
 private repository.
 
-## Rules by step (16 December 2026)
+## Rules by step (23 December 2026)
 
 | Step | What the rules look for | AWS | Azure | GCP |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ private repository.
 |---|---|---|---|---|
 | Posture rules (one compliance standard) | 12 | 12 | 8 | 32 |
 | Hourly twins (also on the lab development tenant) | 4 | 2 | 1 | 7 |
-| Correlation rules | 7 | 9 | 7 | 23 |
+| Correlation rules, the tripwire rules included | 7 | 11 | 8 | 26 |
 
 The assessment also reads checks that are not deployed rules: secrets found by agentless
 disk scanning, alone and on a publicly reachable VM, and — where the tenant has AppSec or
@@ -28,9 +28,11 @@ image findings — cloud credentials in code and secrets in images and workloads
 
 ## Rules that matter more than the rest
 
-- **The bait (tripwire).** One planted credential that validates like a real key and can
-  do nothing, placed where the step-2 rules look, with a critical Real Time rule on its
-  first use. Its baseline is zero by construction: nobody has a reason to use it.
+- **The bait (tripwire).** In each cloud one planted credential that validates like a real
+  one and can do nothing, placed where the step-2 rules look, with a critical rule on any
+  use of it; on Azure a second rule fires on a read of the planted secret and names the
+  reader. The baseline is zero by construction: nobody has a reason to use it. Proven by a
+  deliberate act on all three clouds.
 - **Composite rules** join two steps on one identity — a long-lived credential on an
   identity that also holds administrative rights — because a path is more useful than two
   findings.

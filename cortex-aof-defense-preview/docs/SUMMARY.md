@@ -20,31 +20,35 @@ flowchart LR
 |---|---|---|
 | Map | 32 posture rules in one compliance standard; 7 of them again as hourly checks | The exposures an agent would use first, per attack step, found within the hour for the worst |
 | Detect | 22 correlation rules on the cloud audit log | The acts themselves: key probing, failure patterns, several kinds of chain act by one identity |
-| Bait | One credential that can do nothing, and one critical rule on its use | A signal with no innocent explanation |
-| Respond | A playbook, four scripts, one AI prompt | A report by e-mail, Teams or Slack: who read the bait, what the identity did, whether the inventory knows it, whether the address is a known platform's; then an AI note with a verdict and next checks |
+| Bait | In each cloud one credential that can do nothing, and a critical rule on its use (on Azure also on a read of the planted secret) | A signal with no innocent explanation |
+| Respond | A playbook, four scripts, one AI prompt | A report by e-mail, Teams or Slack: who read the bait, what the identity did, whether the inventory knows it, whether the address is a known platform's; an AI note with a verdict and next checks; then a containment question a person answers from the mail |
 | Assess, record | A script, two playbooks, a dashboard, a risk register per cloud | Where the estate stands today and how it moves |
 
 **The rules it is built on.**
 
 - Detection is fixed queries. A model advises a person in the notification and decides nothing.
-- Nothing is changed without a person: containment and allowlist entries are proposed, then approved.
+- Nothing is changed without a person: containment and allowlist entries are proposed, then approved. A target is
+  looked up before it is changed, a dry run comes first, and every containment can be undone.
 - Known platforms are allowlisted by exact value, with an expiry; the bait is never allowlisted.
 - Every claim is marked as measured, read, judged or only built. Nothing is called proven until it has fired.
 
 **Measured on the lab (December 2026).**
 
-- Bait credential used: critical issue after 76 seconds.
+- Bait credential used on AWS: critical issue after 76 seconds. On Azure (the bait used, or the planted secret
+  read) and on GCP: critical issue 10 to 22 minutes after the use.
 - A call with an attack framework's user agent: issue after 5 minutes 10 seconds.
 - Hourly checks: 13 issues at their first run.
-- Response, end to end on both lab tenants: an enriched report with an AI note, every use of the bait notified,
-  containment approved from the mail and carried out, a refusal recorded with nothing changed, and the issue
-  resolved either way.
+- Response, end to end: an enriched report with an AI note, every use of the bait notified, containment approved
+  from the mail and carried out, a refusal recorded with nothing changed, and the issue resolved either way.
+- Containment on all three clouds, each on a test identity: proposed, approved from the mail, carried out, checked
+  from the cloud's side and undone.
+- An allowlist entry made from the playbook's question.
 - Nearly every act rule has a baseline of zero alerts a day.
 
 **Not yet shown.**
 
-- No rule has fired on a purpose-built fixture; no deliberate act has been tested on Azure or GCP.
-- No allowlist entry has yet been made from a question.
+- No rule has fired on a purpose-built fixture. On Azure and GCP only the bait has been tested by a deliberate act.
+- Containing a person at their identity provider is built and switched off; it has not been run.
 - How often the AI note is right is not measured. No agent is built: the note is a prompt, not an investigator.
 
 **Where to read more.** [CHAINS.md](CHAINS.md), [METHOD.md](METHOD.md), [RESPONSE.md](RESPONSE.md),

@@ -2,8 +2,9 @@
 
 **Runs on every AOF issue of both lab tenants** (since 18 December 2026): the issue is
 enriched, an AI triage note is added, and a report is mailed. Containment and allowlisting
-are proposed and wait for a person. Run end to end on both tenants, from the bait being
-used to the identity contained, or the containment declined, and the issue resolved.
+are proposed and wait for a person. Run end to end, from the bait being used to the
+identity contained, or the containment declined, and the issue resolved - on AWS, Azure
+and GCP (state: 23 December 2026).
 
 ```mermaid
 flowchart TB
@@ -39,8 +40,9 @@ flowchart TB
   view of the source address.
 
 A query that fails is tried once more; a part that could not be read says so, and is
-never shown as empty. Who read the bait is read on AWS; for the Azure and GCP bait the
-report says it was not read and names where to look.
+never shown as empty. Who read the bait is read on AWS. On Azure a read of the planted
+secret raises its own critical issue, which names the reader. For a use of the Azure or
+GCP bait the report says the readers were not read and names where to look.
 
 Every query of the enrichment was measured for its cost, and the costly ones are bounded,
 so a tenant's daily query allowance is not spent by a burst of issues.
@@ -76,13 +78,37 @@ has not been measured.
 |---|---|---|
 | AWS IAM user | Deny-all inline policy; its long-lived keys set Inactive | Remove the policy; set the keys Active |
 | AWS IAM role | Deny for sessions issued before now | Remove the policy |
+| Azure user | Account disabled; sign-in sessions revoked | Enable the account |
+| Azure service principal | Sign-in disabled | Enable it |
+| GCP service account | Disabled: its keys and tokens stop working | Enable it |
+| A person at an identity provider (built, not yet run) | Suspended and signed out | Unsuspend |
 
-It runs only when the playbook input allows it, an AWS automation integration is present,
-and a person answers Yes. The bait user, platform identities and allowlisted identities
-are never targets. A tenant without the integration still gets the notification. Azure and
-GCP issues are enriched and notified, not contained. Carried out on both lab tenants from
-an answer given in the mail, and undone; a No was recorded with nothing changed. Either way
-the person is told by mail and the issue is resolved.
+It runs only when the playbook input allows it, an automation integration for the target's
+cloud is present, and a person answers Yes. The bait, platform identities and allowlisted
+identities are never targets. A tenant without the integration still gets the notification.
+
+Five safeguards, each added after something seen on the lab:
+
+- Only what the enrichment of that issue proposed can be contained; nothing typed by hand
+  is accepted in its place.
+- An Azure, GCP or identity provider target is looked up first, and nothing is changed
+  unless what is found is the identity the audit log named.
+- A dry run lists the calls without making them. It is the default for Azure, GCP and
+  identity provider targets, and a containment started by hand is a dry run unless it says
+  otherwise.
+- The list of protected identities can be added to, never shortened.
+- A call that timed out is reported as unknown, not as failed, with an instruction to check
+  the target: a timed-out call may have been carried out.
+
+Carried out on a test identity in each of the three clouds from an answer given in the
+mail, checked from the cloud's side, and undone; a No was recorded with nothing changed.
+Either way the person is told by mail and the issue is resolved.
+
+People are a separate case. A person seen on a bait issue - a cloud user, or the person
+behind a single sign-on session - can be suspended at the identity provider they sign in
+with, which closes every cloud and application behind it at once. This is built for two
+identity providers, off by default, limited to e-mail domains the owner lists, and has not
+been run.
 
 ## The allowlist question
 
@@ -90,4 +116,4 @@ The allowlist silences every rule that reads it for one identity, so an entry ma
 issue follows fixed rules: never for the bait, a chain or an escalated issue; only for an
 identity the asset inventory holds; a person answers, by e-mail or in the case; one exact
 entry with an expiry and a comment naming the issue. Off by default. The question has been
-sent on the lab, and an entry has been made from a Yes in the e-mail.
+sent on both lab tenants, and an entry has been made from a Yes in the e-mail on each.

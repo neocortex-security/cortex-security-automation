@@ -7,13 +7,14 @@ resources in a test account; proof acts are plain scripted calls.
 
 **What does it need?**
 A Cortex Cloud tenant with the clouds concerned onboarded and their audit logs ingested.
-Containment needs an AWS automation integration;
+Containment needs the automation integration for the cloud concerned (AWS, Azure or GCP);
 without one, issues are still enriched and notified. AppSec, DSPM and identity findings
 are used where the tenant has them and are not required.
 
 **How fast does it detect?**
-On the lab, the bait raised a critical issue in 76 seconds and a call with an attack
-framework's user agent raised one in about five minutes. How fast a given tenant detects
+On the lab, the AWS bait raised a critical issue in 76 seconds and a call with an attack
+framework's user agent raised one in about five minutes; the Azure and GCP bait raised
+theirs 10 to 22 minutes after the use. How fast a given tenant detects
 depends on its licence and configuration; that is measured during an engagement, not
 published.
 
@@ -23,7 +24,8 @@ the ones that rate an estate HIGH — therefore run in two forms: as posture rul
 compliance standard, and as Scheduled correlation rules over the inventory, every hour.
 
 **Is the bait safe?**
-It is an identity with an explicit deny-all policy: its key validates and can do nothing.
+It is an identity that can do nothing: on AWS a user with an explicit deny-all policy, on
+Azure and GCP an identity with no role or permission at all. Its credential validates.
 It is planted only with the account owner's agreement, its secret is never printed or
 stored outside the cloud and the Terraform state, and its name and tags look ordinary so
 an agent with read rights cannot tell what it has found. No bait is ever placed in a
@@ -44,7 +46,9 @@ and queries over the issues dataset can be built, counted and deployed by script
 
 **Does the response change anything on its own?**
 No. Enrichment and notification run by themselves; containment runs only after a person
-approves, and every action is reversible. The same holds for the allowlist: the playbook
+approves, and every action is reversible. A target is looked up before it is changed, and
+a dry run that lists the calls without making them comes first. Proven on a test identity
+in AWS, Azure and GCP, and undone each time. The same holds for the allowlist: the playbook
 can ask whether a known identity should be allowlisted, and adds one exact entry with an
 expiry only after a person answers Yes. The bait is never offered.
 
@@ -70,8 +74,8 @@ the documents say exactly that.
 
 **Can it be run on our estate?**
 Yes, as part of an engagement: the rules deploy to any tenant, and the register is rebuilt
-with your counts. Rule texts, rounds, fixtures, the bait kit and lab output are not
-published.
+with your counts. Rule texts, rounds, fixtures, the bait and containment test kits and lab
+output are not published.
 
 **What is AOF?**
 Agentic offensive frameworks: tools in which AI agents run an intrusion on their own — an
