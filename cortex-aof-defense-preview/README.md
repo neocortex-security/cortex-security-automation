@@ -30,8 +30,8 @@ The defensive counterpart, on Cortex Cloud — the **AOF Defense Layer**:
 | **Map, hourly** | The step-2 rules again as hourly correlation rules over the inventory ("hourly twins"), so the exposures an agent would use first are checked often |
 | **Detect** | Correlation rules on the cloud audit log: probing, framework user agents, failure patterns, and a speed rule for several kinds of chain act by one identity |
 | **Bait** | In each cloud a planted credential that can do nothing, in the places the step-2 rules look, and a critical rule on any use of it (on Azure also on a read of the planted secret, which names the reader) |
-| **Assess** | A script, on-demand and daily playbooks and a dashboard that rate each cloud and notify by e-mail, Teams or Slack |
-| **Respond** | A playbook on every AOF issue: an enriched report at once (who read the bait, what the identity did, whether the platform's inventory knows it, whether the source address is a known platform's), an AI triage note as advice, and reversible containment (AWS, Azure, GCP) or an allowlist entry only after a person approves |
+| **Assess** | A script, on-demand and daily playbooks and a dashboard with a printable report that rate each cloud and notify by e-mail, Teams or Slack |
+| **Respond** | A playbook on every AOF issue: an enriched report at once (who read the bait, what the identity did, whether the platform's inventory knows it, whether the source address is a known platform's), an AI triage note as advice, and reversible containment (AWS, Azure, GCP, and a person at their identity provider) or an allowlist entry only after a person approves |
 | **Record** | A risk register per cloud — every rule tied to a step, with lab counts, limits, ATT&CK technique and remediation — rebuilt by script |
 
 Scope is deliberately narrow: detection and a human-approved response (nothing is
@@ -101,6 +101,9 @@ Method: [docs/METHOD.md](docs/METHOD.md).
 | Correlation rules, the tripwire rules included | 7 | 11 | 8 |
 | Bait (a planted credential and its rule) | Live, proven by a deliberate act | Live, proven by a deliberate act | Live, proven by a deliberate act |
 | Containment, approved by a person | Proven on a test identity, and undone | Proven on a test identity, and undone | Proven on a test identity, and undone |
+
+Containment of a person at their identity provider (suspended and signed out) is proven on a test
+person, and undone.
 
 Work in progress, on lab tenants. What has been proven and what has not:
 [docs/STATUS.md](docs/STATUS.md).

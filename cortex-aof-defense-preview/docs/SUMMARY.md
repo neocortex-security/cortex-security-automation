@@ -42,13 +42,15 @@ flowchart LR
   from the mail and carried out, a refusal recorded with nothing changed, and the issue resolved either way.
 - Containment on all three clouds, each on a test identity: proposed, approved from the mail, carried out, checked
   from the cloud's side and undone.
+- Containment of a person at an identity provider, on a test person: suspended, signed out, a new sign-in refused,
+  undone.
 - An allowlist entry made from the playbook's question.
 - Nearly every act rule has a baseline of zero alerts a day.
 
 **Not yet shown.**
 
 - No rule has fired on a purpose-built fixture. On Azure and GCP only the bait has been tested by a deliberate act.
-- Containing a person at their identity provider is built and switched off; it has not been run.
+- Containing a person at a second identity provider is built and has not been run.
 - How often the AI note is right is not measured. No agent is built: the note is a prompt, not an investigator.
 
 **Where to read more.** [CHAINS.md](CHAINS.md), [METHOD.md](METHOD.md), [RESPONSE.md](RESPONSE.md),

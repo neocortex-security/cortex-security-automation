@@ -4,7 +4,7 @@
 enriched, an AI triage note is added, and a report is mailed. Containment and allowlisting
 are proposed and wait for a person. Run end to end, from the bait being used to the
 identity contained, or the containment declined, and the issue resolved - on AWS, Azure
-and GCP (state: 23 December 2026).
+and GCP, and for a person at an identity provider (state: 24 December 2026).
 
 ```mermaid
 flowchart TB
@@ -81,7 +81,7 @@ has not been measured.
 | Azure user | Account disabled; sign-in sessions revoked | Enable the account |
 | Azure service principal | Sign-in disabled | Enable it |
 | GCP service account | Disabled: its keys and tokens stop working | Enable it |
-| A person at an identity provider (built, not yet run) | Suspended and signed out | Unsuspend |
+| A person at an identity provider | Suspended and signed out | Unsuspend |
 
 It runs only when the playbook input allows it, an automation integration for the target's
 cloud is present, and a person answers Yes. The bait, platform identities and allowlisted
@@ -92,8 +92,8 @@ Five safeguards, each added after something seen on the lab:
 - Only what the enrichment of that issue proposed can be contained; nothing typed by hand
   is accepted in its place.
 - An Azure, GCP or identity provider target is looked up first, and nothing is changed
-  unless what is found is the identity the audit log named.
-- A dry run lists the calls without making them. It is the default for Azure, GCP and
+  unless what is found is the identity the audit log named and not a protected one.
+- A dry run lists the calls without making them, set per cloud. It is the default for Azure, GCP and
   identity provider targets, and a containment started by hand is a dry run unless it says
   otherwise.
 - The list of protected identities can be added to, never shortened.
@@ -106,9 +106,12 @@ Either way the person is told by mail and the issue is resolved.
 
 People are a separate case. A person seen on a bait issue - a cloud user, or the person
 behind a single sign-on session - can be suspended at the identity provider they sign in
-with, which closes every cloud and application behind it at once. This is built for two
-identity providers, off by default, limited to e-mail domains the owner lists, and has not
-been run.
+with, which blocks new sign-ins to every cloud and application behind it at once. A cloud
+session that is already open runs until it expires, so the cloud's own containment is
+proposed beside it where there is one. This is built for two identity providers, off by
+default and limited to e-mail domains the owner lists. On one of them it was carried out on
+a test person from an answer given in the mail - suspended, signed out, a new sign-in
+refused - and undone; on the other it has not been run.
 
 ## The allowlist question
 

@@ -2,7 +2,7 @@
 
 **Work in progress, on lab tenants.** The layer and the response are live for AWS, Azure
 and GCP. The bait has been proven by deliberate acts on all three clouds, containment on all
-three clouds; on AWS also two step-3 rules. Nothing has yet been proven on a purpose-built
+three clouds and of a person at an identity provider; on AWS also two step-3 rules. Nothing has yet been proven on a purpose-built
 fixture.
 
 ## Success criteria
@@ -22,7 +22,8 @@ fixture.
 | Hourly twins of the step-2 rules | 4 | 2 | 1 | 7 |
 | Correlation rules, the tripwire rules included | 7 | 11 | 8 | 26 |
 
-- The chain assessment (script, playbooks, dashboard, notifications) on both lab tenants.
+- The chain assessment (script, playbooks, dashboard, notifications) on both lab tenants, and
+  a printable report made from the dashboard.
 - The response (one playbook, four scripts, one AI prompt) on both lab tenants.
 - Bait on all three clouds. Azure: an app registration with one client secret and no role,
   planted in a key vault and in function app settings, with two rules - a read of the
@@ -32,7 +33,7 @@ fixture.
 - Containment kits for AWS, Azure and GCP that prove the step on a test identity: create it,
   let it read the bait, approve, check, undo.
 - Containment of a person at an identity provider (suspend and sign out), built for two
-  identity providers, off by default; not yet run.
+  identity providers, off by default; proven on one of them.
 - Full design documentation, a one-page summary and a deployment guide in the private
   repository.
 
@@ -52,6 +53,10 @@ fixture.
   before anything was changed, it was disabled (its key stopped giving tokens), the issue was
   resolved, and the change was undone afterwards. A dry run first listed the call without
   making it.
+- **A person at an identity provider, end to end.** A test person read the bait in Azure; the
+  response proposed the same person at the identity provider, a person approved by e-mail, the
+  account was looked up before anything was changed, it was suspended, its open session ended
+  and a new sign-in was refused, and the change was undone afterwards. A dry run came first.
 - **The response on AWS, end to end.** Enrichment, the AI triage note and the report by mail; the
   containment question answered from the mail; the identity contained (deny-all policy,
   key deactivated) and the change undone afterwards; a No recorded with nothing changed;
@@ -69,13 +74,13 @@ fixture.
 ## Not yet shown
 
 - A rule firing on a purpose-built fixture; a step-3 rule on Azure or GCP by a deliberate
-  act; containment of a person at an identity provider (built for two identity providers).
+  act; containment of a person at the second identity provider; disabling a user in the
+  cloud's own directory.
 - How often the AI triage note is right. The note is a prompt that reads a summary, not an
   investigator.
 
 ## Next
 
-- Prove containment of a person at an identity provider.
 - Prove a step-3 rule on Azure and on GCP by a deliberate act.
 - Apply the fixtures in a test account; then the comparison with an independent tool.
 - Evaluate a read-only investigation agent for the open-ended part of an investigation.

@@ -7,7 +7,7 @@ resources in a test account; proof acts are plain scripted calls.
 
 **What does it need?**
 A Cortex Cloud tenant with the clouds concerned onboarded and their audit logs ingested.
-Containment needs the automation integration for the cloud concerned (AWS, Azure or GCP);
+Containment needs the automation integration for the cloud concerned (AWS, Azure or GCP), or for the identity provider;
 without one, issues are still enriched and notified. AppSec, DSPM and identity findings
 are used where the tenant has them and are not required.
 
@@ -48,7 +48,7 @@ and queries over the issues dataset can be built, counted and deployed by script
 No. Enrichment and notification run by themselves; containment runs only after a person
 approves, and every action is reversible. A target is looked up before it is changed, and
 a dry run that lists the calls without making them comes first. Proven on a test identity
-in AWS, Azure and GCP, and undone each time. The same holds for the allowlist: the playbook
+in AWS, Azure and GCP and on a test person at an identity provider, and undone each time. The same holds for the allowlist: the playbook
 can ask whether a known identity should be allowlisted, and adds one exact entry with an
 expiry only after a person answers Yes. The bait is never offered.
 
