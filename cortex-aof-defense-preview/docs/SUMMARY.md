@@ -74,7 +74,7 @@ open, so no rule depends on the order, and each act is detected by itself.
 - Response, end to end: an enriched report with an AI note, every use of the bait notified, containment approved
   from the mail and carried out, a refusal recorded with nothing changed, and the issue resolved either way.
 - Containment on all three clouds, each on a test identity: proposed, approved from the mail, carried out, checked
-  from the cloud's side and undone.
+  from the cloud's side and undone. On AWS a user and a role, on Azure an application and a user, on GCP a service account.
 - Containment of a person at an identity provider, on a test person: suspended, signed out, a new sign-in refused,
   undone.
 - An allowlist entry made from the playbook's question.
@@ -84,6 +84,8 @@ open, so no rule depends on the order, and each act is detected by itself.
 
 - No rule has fired on a purpose-built fixture. On Azure and GCP only the bait has been tested by a deliberate act.
 - Containing a person at a second identity provider is built and has not been run.
+- Disabling an Azure user stops new sign-ins, not a session that is already open: in the test it could have gone on for
+  up to 47 minutes. The mail that asks for approval says so. On AWS the open session was cut off within about a minute.
 - How often the AI note is right is not measured. No agent is built: the note is a prompt, not an investigator.
 
 **Where to read more.** [CHAINS.md](CHAINS.md), [METHOD.md](METHOD.md), [RESPONSE.md](RESPONSE.md),

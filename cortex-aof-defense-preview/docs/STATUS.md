@@ -45,6 +45,11 @@ fixture.
   it, a person approved by e-mail, the identity was looked up and confirmed before anything
   was changed, its sign-in was disabled, the issue was resolved, and the change was undone
   afterwards. A dry run first listed the calls without making them.
+- **A user in the Azure directory, end to end.** A test user was disabled and signed out after an approval by
+  e-mail; a new sign-in was refused, and the change was undone. A session that was already open went on until its
+  token expired, which could have been up to 47 minutes. The approval mail now says this and names what else to remove.
+- **An AWS role, end to end.** The open session of a test role was refused within about a minute of the approval, a new
+  session worked, as designed, and the change was undone. When a user acts through a role, the response proposes both.
 - **GCP containment, end to end.** A test service account acted from the address that used
   the bait; the response proposed it, a person approved by e-mail, the account was looked up
   before anything was changed, it was disabled (its key stopped giving tokens), the issue was
@@ -70,8 +75,7 @@ fixture.
 ## Not yet shown
 
 - A rule firing on a purpose-built fixture; a step-3 rule on Azure or GCP by a deliberate
-  act; containment of a person at the second identity provider; disabling a user in the
-  cloud's own directory.
+  act; containment of a person at the second identity provider.
 - How often the AI triage note is right. The note is a prompt that reads a summary, not an
   investigator.
 

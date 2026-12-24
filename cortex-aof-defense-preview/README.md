@@ -102,6 +102,7 @@ Method: [docs/METHOD.md](docs/METHOD.md).
 | Bait (a planted credential and its rule) | Live, proven by a deliberate act | Live, proven by a deliberate act | Live, proven by a deliberate act |
 | Containment, approved by a person | Proven on a test identity, and undone | Proven on a test identity, and undone | Proven on a test identity, and undone |
 
+The Azure test covers a user as well as an application, and the AWS test a role as well as a user.
 Containment of a person at their identity provider (suspended and signed out) is proven on a test
 person, and undone.
 

@@ -80,7 +80,7 @@ has not been measured.
 | AWS IAM role | Deny for sessions issued before now | Remove the policy |
 | Azure user | Account disabled; sign-in sessions revoked | Enable the account |
 | Azure service principal | Sign-in disabled | Enable it |
-| GCP service account | Disabled: its keys and tokens stop working | Enable it |
+| GCP service account | Disabled: its keys give no new token | Enable it |
 | A person at an identity provider | Suspended and signed out | Unsuspend |
 
 It runs only when the playbook input allows it, an automation integration for the target's
@@ -103,6 +103,11 @@ Five safeguards, each added after something seen on the lab:
 Carried out on a test identity in each of the three clouds from an answer given in the
 mail, checked from the cloud's side, and undone; a No was recorded with nothing changed.
 Either way the person is told by mail and the issue is resolved.
+
+Containment and access that is already open are two things. On AWS the policy also applies to open sessions: in the test
+one was refused within about a minute. Disabling an Azure user stops new sign-ins only: a token issued before works until
+it expires, up to 47 minutes in the test. The question and the result mail say which of the two applies, and what else to
+remove. Every mail names the tenant that sent it, for owners with several.
 
 People are a separate case. A person seen on a bait issue - a cloud user, or the person
 behind a single sign-on session - can be suspended at the identity provider they sign in
