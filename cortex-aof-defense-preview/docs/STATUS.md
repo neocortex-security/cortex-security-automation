@@ -25,16 +25,13 @@ fixture.
 - The chain assessment (script, playbooks, dashboard, notifications) on both lab tenants, and
   a printable report made from the dashboard.
 - The response (one playbook, four scripts, one AI prompt) on both lab tenants.
-- Bait on all three clouds. Azure: an app registration with one client secret and no role,
-  planted in a key vault and in function app settings, with two rules - a read of the
-  planted secret (which names the reader) and any sign-in with the bait. GCP: a service
-  account with one key and no role, planted in a secret, a serverless service's settings
-  and a private bucket, with a rule on any use of the key. Deployed in lab estates.
+- Bait on all three clouds: a planted credential that can do nothing, in each cloud, with a
+  critical rule on its use. Deployed in lab estates.
 - Containment kits for AWS, Azure and GCP that prove the step on a test identity: create it,
   let it read the bait, approve, check, undo.
 - Containment of a person at an identity provider (suspend and sign out), built for two
   identity providers, off by default; proven on one of them.
-- Full design documentation, a one-page summary and a deployment guide in the private
+- Full design documentation, a short summary and a deployment guide in the private
   repository.
 
 ## Proven by deliberate acts
@@ -66,8 +63,7 @@ fixture.
   e-mail, and one exact entry with an expiry and a comment naming the issue was written.
 - **Timing, from bait use to the containment question in the inbox:** 9 minutes on the
   tenant with Real Time rules, of which about 5 were the cloud delivering its log and about
-  3 the response itself. On Azure and GCP, where the bait rules run every ten minutes: 10
-  to 22 minutes.
+  3 the response itself. On Azure and GCP: 10 to 22 minutes.
 - **Cost:** the response's queries were measured one by one and the costly ones bounded;
   a bait response now uses a small fraction of a lab tenant's daily query allowance.
 

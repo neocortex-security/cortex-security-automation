@@ -24,8 +24,7 @@ the ones that rate an estate HIGH — therefore run in two forms: as posture rul
 compliance standard, and as Scheduled correlation rules over the inventory, every hour.
 
 **Is the bait safe?**
-It is an identity that can do nothing: on AWS a user with an explicit deny-all policy, on
-Azure and GCP an identity with no role or permission at all. Its credential validates.
+It is an identity that can do nothing, in each cloud. Its credential validates.
 It is planted only with the account owner's agreement, its secret is never printed or
 stored outside the cloud and the Terraform state, and its name and tags look ordinary so
 an agent with read rights cannot tell what it has found. No bait is ever placed in a

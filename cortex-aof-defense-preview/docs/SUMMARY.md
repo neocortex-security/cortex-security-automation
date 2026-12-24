@@ -1,10 +1,15 @@
-# AOF Defense Layer — the solution on one page
+# AOF Defense Layer — the solution in short
 
-**What it is.** Content for a Cortex Cloud tenant that defends a cloud estate (AWS, Azure,
-GCP) against agentic offensive frameworks: tools in which AI agents find credentials, test
-them and move through cloud accounts on their own, in minutes. It answers two questions:
-what could such an agent find and use here, and would we see it act — how fast, and what
-happens then?
+**The problem.** An agentic offensive framework (AOF) is a tool in which AI agents run an attack on their own: an
+operator types a goal, and the agents search, act, record what they learn and try again until the goal is met. ARTEX is
+the best known. Threat reports describe such tools finding credentials, testing them and moving through cloud accounts
+in minutes.
+
+**The answer.** The AOF Defense Layer is content for a Cortex Cloud tenant that answers two questions about a cloud
+estate on AWS, Azure and GCP:
+
+1. What could such an agent find and use here? (conditions, read from the asset inventory)
+2. Would we see it act, how fast, and what happens then? (acts, read from the audit log; bait; response)
 
 ```mermaid
 flowchart LR
@@ -22,7 +27,35 @@ flowchart LR
 | Detect | 22 correlation rules on the cloud audit log | The acts themselves: key probing, failure patterns, several kinds of chain act by one identity |
 | Bait | In each cloud one credential that can do nothing, and a critical rule on its use (on Azure also on a read of the planted secret) | A signal with no innocent explanation |
 | Respond | A playbook, four scripts, one AI prompt | A report by e-mail, Teams or Slack: who read the bait, what the identity did, whether the inventory knows it, whether the address is a known platform's; an AI note with a verdict and next checks; then a containment question a person answers from the mail |
-| Assess, record | A script, two playbooks, a dashboard, a risk register per cloud | Where the estate stands today and how it moves |
+| Assess, record | A script, two playbooks, a dashboard with a printable report, a risk register per cloud | Where the estate stands today and how it moves |
+
+**The path it is built around.** One path is worked per cloud. It starts after entry and has six steps, the path the
+published threat reports describe most often: a credential found in configuration, then used. A *condition* is a state
+of a resource and is found by a posture rule; an *act* is something done and is found by a correlation rule.
+
+```mermaid
+flowchart LR
+  S1["1 Reach an open<br/>entry point<br/><i>condition</i>"]:::cond --> S2["2 Read a credential<br/>from configuration<br/><i>condition</i>"]:::cond
+  S2 --> S3["3 Validate and probe<br/>the credential<br/><i>act</i>"]:::act
+  S3 --> S4["4 Use the long-lived<br/>credential<br/><i>condition and act</i>"]:::both
+  S4 --> S5["5 Cross a trust<br/>boundary<br/><i>condition and act</i>"]:::both
+  S5 --> S6["6 Escalate through<br/>workload identities<br/><i>condition and act</i>"]:::both
+  classDef cond fill:#e3edf7,stroke:#4a6785
+  classDef act fill:#fbe9d0,stroke:#b5762a
+  classDef both fill:#e6f0e0,stroke:#5c8a4a
+```
+
+| Step | What the attacker does | What the layer looks for |
+|---|---|---|
+| 1 | Reaches an unauthenticated entry point | A function URL or HTTP trigger with no authorisation, a service anyone can invoke |
+| 2 | Reads a credential from configuration | Secret-like values in function variables, task definitions, stack parameters, parameter stores, app settings, disks, code |
+| 3 | Validates and probes the credential | Probing calls in the audit log: an act, so there is no condition to find beforehand |
+| 4 | Uses the long-lived credential from outside | Active long-lived keys and client secrets; their use from an address |
+| 5 | Crosses a trust boundary | Trust to other accounts, tenants or identity providers without scoping |
+| 6 | Escalates through workload identities | Pass-role on everything; administrative roles on workloads and service accounts |
+
+The path organises the rules, the register and the tests. It is not a prediction: an agent takes whatever way the facts
+open, so no rule depends on the order, and each act is detected by itself.
 
 **The rules it is built on.**
 

@@ -4,7 +4,7 @@
 > where the work stands. Rule texts, round files, fixtures, the bait and containment test kits, the register,
 > the assessment and response automation and the deployment guide are in the private
 > repository — see [Getting the full tooling](#getting-the-full-tooling). The whole
-> solution on one page: [docs/SUMMARY.md](docs/SUMMARY.md).
+> solution in short: [docs/SUMMARY.md](docs/SUMMARY.md).
 
 ## The problem
 
@@ -112,7 +112,7 @@ Work in progress, on lab tenants. What has been proven and what has not:
 
 | Document | What it covers |
 |---|---|
-| [docs/SUMMARY.md](docs/SUMMARY.md) | The whole solution on one page: the parts, the rules it is built on, what is measured, what is not yet shown |
+| [docs/SUMMARY.md](docs/SUMMARY.md) | The whole solution in short: the problem, the parts, the six-step path, the rules it is built on, what is measured, what is not yet shown |
 | [docs/CHAINS.md](docs/CHAINS.md) | Summary of the chain, the rules on each step, the speed rule, the hourly twins and the bait |
 | [docs/METHOD.md](docs/METHOD.md) | Summary of the stages every rule goes through, and the design decisions measured on the way |
 | [docs/RESPONSE.md](docs/RESPONSE.md) | What happens after an AOF issue: the enriched report, escalation, the AI triage note, notification, approval-gated containment and allowlisting |
